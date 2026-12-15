@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Jackx — معاينة الشاشات</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050506;font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;color:#f2f2f4;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(4,290px);gap:14px;justify-content:center}
+.frame{width:290px}
+.screen{width:290px;height:628px;background:#0e0e10;border:1px solid #2b2b32;border-radius:22px;overflow:hidden;
+  display:flex;flex-direction:column;position:relative;transform:translateZ(0)}
+.statusbar{display:flex;justify-content:space-between;font-size:9px;color:#a4a4ad;padding:5px 12px 2px}
+.topbar{display:flex;align-items:center;gap:8px;background:#17171a;padding:8px 12px;border-bottom:1px solid #2b2b32}
+.topbar img{width:26px;height:26px;border-radius:8px}
+.topbar b{font-size:13px;display:block}
+.topbar span{font-size:9px;color:#a4a4ad}
+.topbar .cart{margin-inline-start:auto;color:#e8c552;font-weight:700;font-size:11px}
+.content{flex:1;overflow:hidden;padding:10px;font-size:11px}
+.navbar{display:flex;background:#17171a;border-top:1px solid #2b2b32}
+.label{text-align:center;color:#a4a4ad;font-size:11px;padding:8px 0 2px}
+.card{background:#17171a;border:1px solid #2b2b32;border-radius:14px;padding:10px;margin-bottom:9px}
+.thumb{width:100%;height:78px;object-fit:cover;border-radius:10px;display:block;margin-bottom:7px}
+.bigimg{width:100%;height:120px;object-fit:cover;border-radius:12px 12px 0 0;display:block}
+.offerimg{width:100%;height:64px;object-fit:cover;border-radius:10px 10px 0 0;display:block}
+.dname{font-size:12px;font-weight:700}
+.ddesc{font-size:10px;color:#a4a4ad;line-height:1.5;margin:2px 0 4px}
+.dprice{color:#e8c552;font-weight:800;font-size:13px}
+.dprice i{font-style:normal;color:#a4a4ad;font-size:9px;font-weight:400}
+.gold-bold{color:#e8c552;font-weight:800;font-size:13px}
+.muted{color:#a4a4ad;font-size:10px;line-height:1.6}
+.sec{color:#f2f2f4;font-weight:800;font-size:12px;margin:12px 0 7px}
+.row{display:flex;gap:8px;align-items:center}
+.btn{flex:1;text-align:center;background:#1f1f24;border:1px solid #2b2b32;border-radius:11px;
+  padding:9px 6px;font-size:11px;font-weight:700;color:#f2f2f4}
+.btn.gold{background:linear-gradient(180deg,#e8c552,#c9a227);color:#1a1400;border-color:transparent}
+.chips{display:flex;gap:6px;margin-bottom:10px;overflow:hidden}
+.chip{white-space:nowrap;background:#1f1f24;border:1px solid #2b2b32;border-radius:20px;padding:5px 10px;
+  font-size:10px;color:#a4a4ad}
+.chip.on{background:#e8c552;color:#1a1400;border-color:transparent;font-weight:700}
+.lbl{color:#a4a4ad;font-size:10px;margin:8px 0 3px}
+.input{background:#1f1f24;border:1px solid #2b2b32;border-radius:11px;padding:8px 10px;font-size:11px;color:#f2f2f4}
+.h1{font-size:16px;font-weight:800;margin-bottom:4px}
+.pill{background:rgba(232,197,82,.15);color:#e8c552;border-radius:20px;padding:2px 8px;font-size:9px;font-weight:700}
+.pill.ok{background:rgba(76,175,80,.15);color:#4CAF50}
+.price-big{color:#f2f2f4;font-weight:700;font-size:12px;margin-top:3px}
+.pad{padding:8px 10px 10px}
+.dim{opacity:.35}
+.dialog{position:absolute;inset:auto 8px 60px 8px;background:#17171a;border:1px solid #2b2b32;
+  border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.splash img{border-radius:34px}
+.splash-name{color:#e8c552;font-size:30px;font-weight:800;margin:14px 0 18px}
+.ring{width:34px;height:34px;border-radius:50%;border:2.4px solid #e8c552;
+  border-inline-end-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:15px;font-weight:800;margin:0 0 4px}
+</style></head><body><div class="grid"><div class="frame">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▮</span></div>
+    <div class="topbar">
+      <img src="../img/logo.svg">
+      <div><b>Jackx</b><span>كافيه · كفر الزيات</span></div>
+      <div class="cart">🛒 2</div>
+    </div>
+    <div class="content"><div class="splash">
+  <img src="../img/logo.svg" style="width:150px;height:150px;border-radius:34px">
+  <div class="splash-name">Jackx</div>
+  <div class="ring"></div>
+</div></div>
+    <div class="navbar"><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">الرئيسية</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">المنيو</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حجز</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">طلباتي</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حسابي</span></div>
+  </div>
+  <div class="label">شاشة الفتح</div>
+</div><div class="frame">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▮</span></div>
+    <div class="topbar">
+      <img src="../img/logo.svg">
+      <div><b>Jackx</b><span>كافيه · كفر الزيات</span></div>
+      <div class="cart">🛒 2</div>
+    </div>
+    <div class="content"><div class="card" style=""><div class="gold-bold">أهلاً بيك في Jackx ☕</div><div class="muted">شارع أبو عوف، كفر الزيات، الغربية</div><div class="muted">يوميًا من 10 صباحًا حتى 2 بعد منتصف الليل</div><div class="row" style="margin-top:12px"><div class="btn gold">اطلب دلوقتي</div><div class="btn">احجز طرابيزة</div></div></div><div class="sec">عروض الفترة</div><div class="card" style=""><img class="offerimg" src="../img/o1.jpg"><div class="pad"><div class="gold-bold">عرض الصبح</div><div class="muted">أي مشروب ساخن + كرواسون</div><div class="price-big">65 ج.م</div></div></div><div class="card" style=""><img class="offerimg" src="../img/o2.jpg"><div class="pad"><div class="gold-bold">عرض الثنائي</div><div class="muted">أي مشروبين باردين</div><div class="price-big">110 ج.م</div></div></div><div class="card" style=""><img class="offerimg" src="../img/o3.jpg"><div class="pad"><div class="gold-bold">عرض الحلو</div><div class="muted">قطعة حلويات + أي قهوة ساخنة</div><div class="price-big">95 ج.م</div></div></div><div class="sec">الأكثر طلبًا</div><div class="card" style=""><img class="thumb" src="../img/h5.jpg">
+      <div class="dbody"><div class="dname">كابتشينو</div><div class="ddesc">إسبريسو مع رغوة لبن ناعمة</div>
+      <div class="dprice">50 <i>ج.م</i></div></div></div><div class="card" style=""><img class="thumb" src="../img/c1.jpg">
+      <div class="dbody"><div class="dname">آيس كوفي</div><div class="ddesc">قهوة مثلجة بالحليب</div>
+      <div class="dprice">55 <i>ج.م</i></div></div></div><div class="card" style=""><img class="thumb" src="../img/s2.jpg">
+      <div class="dbody"><div class="dname">ميلك شيك أوريو</div><div class="ddesc">أوريو مخفوق بالحليب</div>
+      <div class="dprice">70 <i>ج.م</i></div></div></div><div class="card" style=""><img class="thumb" src="../img/d2.jpg">
+      <div class="dbody"><div class="dname">مولتن كيك</div><div class="ddesc">كيك شوكولاتة سائل من جوه</div>
+      <div class="dprice">80 <i>ج.م</i></div></div></div></div>
+    <div class="navbar"><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#e8c552">الرئيسية</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">المنيو</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حجز</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">طلباتي</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حسابي</span></div>
+  </div>
+  <div class="label">الرئيسية</div>
+</div><div class="frame">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▮</span></div>
+    <div class="topbar">
+      <img src="../img/logo.svg">
+      <div><b>Jackx</b><span>كافيه · كفر الزيات</span></div>
+      <div class="cart">🛒 2</div>
+    </div>
+    <div class="content"><div class="chips"><span class="chip on">قهوة ساخنة</span><span class="chip">مشروبات باردة</span><span class="chip">ميلك شيك وسموذي</span><span class="chip">حلويات</span><span class="chip">ساندويتشات</span></div><div class="card" style=""><img class="thumb" src="../img/h1.jpg">
+      <div class="dbody"><div class="dname">قهوة تركي</div><div class="ddesc">بن محمّص على الرملة</div>
+      <div class="dprice">25 <i>ج.م</i></div></div></div><div class="card" style=""><img class="thumb" src="../img/h5.jpg">
+      <div class="dbody"><div class="dname">كابتشينو</div><div class="ddesc">إسبريسو مع رغوة لبن ناعمة</div>
+      <div class="dprice">50 <i>ج.م</i></div></div></div><div class="card" style=""><img class="thumb" src="../img/h6.jpg">
+      <div class="dbody"><div class="dname">لاتيه</div><div class="ddesc">إسبريسو وحليب مبخّر</div>
+      <div class="dprice">55 <i>ج.م</i></div></div></div><div class="card" style=""><img class="thumb" src="../img/h7.jpg">
+      <div class="dbody"><div class="dname">موكا ساخنة</div><div class="ddesc">قهوة وشوكولاتة وحليب</div>
+      <div class="dprice">60 <i>ج.م</i></div></div></div></div>
+    <div class="navbar"><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">الرئيسية</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#e8c552">المنيو</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حجز</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">طلباتي</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حسابي</span></div>
+  </div>
+  <div class="label">المنيو</div>
+</div><div class="frame">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▮</span></div>
+    <div class="topbar">
+      <img src="../img/logo.svg">
+      <div><b>Jackx</b><span>كافيه · كفر الزيات</span></div>
+      <div class="cart">🛒 2</div>
+    </div>
+    <div class="content"><div class="dim"><div class="card" style=""><img class="thumb" src="../img/h1.jpg">
+      <div class="dbody"><div class="dname">قهوة تركي</div><div class="ddesc">بن محمّص على الرملة</div>
+      <div class="dprice">25 <i>ج.م</i></div></div></div><div class="card" style=""><img class="thumb" src="../img/h5.jpg">
+      <div class="dbody"><div class="dname">كابتشينو</div><div class="ddesc">إسبريسو مع رغوة لبن ناعمة</div>
+      <div class="dprice">50 <i>ج.م</i></div></div></div></div><div class="dialog"><div class="card" style=""><img class="bigimg" src="../img/h5.jpg">
+      <div class="pad"><div class="dname" style="font-size:17px">كابتشينو</div>
+      <div class="ddesc">إسبريسو مع رغوة لبن ناعمة</div>
+      <div class="dprice" style="font-size:17px">50 <i>ج.م</i></div></div></div><div class="row" style="padding:0 16px 16px"><div class="btn gold" style="flex:1">أضف للسلة</div><div class="btn" style="flex:1">إلغاء</div></div></div></div>
+    <div class="navbar"><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">الرئيسية</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#e8c552">المنيو</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حجز</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">طلباتي</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حسابي</span></div>
+  </div>
+  <div class="label">صنف + إضافة للسلة</div>
+</div><div class="frame">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▮</span></div>
+    <div class="topbar">
+      <img src="../img/logo.svg">
+      <div><b>Jackx</b><span>كافيه · كفر الزيات</span></div>
+      <div class="cart">🛒 2</div>
+    </div>
+    <div class="content"><div class="h1">احجز طرابيزة</div><div class="muted">اكتب بياناتك والميعاد، والحجز هيوصل للكافيه فورًا.</div><div class="lbl">الاسم</div><div class="input">أحمد</div><div class="lbl">رقم الموبايل</div><div class="input">0102 339 4466</div><div class="lbl">عدد الأفراد</div><div class="input">4</div><div class="lbl">التاريخ</div><div class="input">20/12</div><div class="lbl">الوقت</div><div class="input">8 مساءً</div><div class="lbl">ملاحظات</div><div class="input">جنب الشباك لو متاح</div><div class="btn gold" style="margin-top:16px">أكيد الحجز</div></div>
+    <div class="navbar"><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">الرئيسية</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">المنيو</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#e8c552">حجز</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">طلباتي</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حسابي</span></div>
+  </div>
+  <div class="label">حجز طرابيزة</div>
+</div><div class="frame">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▮</span></div>
+    <div class="topbar">
+      <img src="../img/logo.svg">
+      <div><b>Jackx</b><span>كافيه · كفر الزيات</span></div>
+      <div class="cart">🛒 2</div>
+    </div>
+    <div class="content"><div class="h1">السلة</div><div class="card" style=""><div class="row"><span style="flex:1">كابتشينو × 2</span><b style="color:#e8c552">100 ج.م</b></div></div><div class="card" style=""><div class="row"><span style="flex:1">تشيز كيك × 1</span><b style="color:#e8c552">75 ج.م</b></div></div><div class="h1" style="font-size:16px;margin:14px 0">الإجمالي: 175 ج.م</div><div class="lbl">العنوان — لو دليفري</div><div class="input">شارع أبو عوف — الدور الثاني</div><div class="row" style="margin-top:10px"><div class="btn gold" style="flex:1">تيك أواي</div><div class="btn" style="flex:1">دليفري</div></div><div class="btn gold" style="margin-top:14px">أكيد الطلب</div></div>
+    <div class="navbar"><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">الرئيسية</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#e8c552">المنيو</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حجز</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">طلباتي</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حسابي</span></div>
+  </div>
+  <div class="label">السلة والطلب</div>
+</div><div class="frame">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▮</span></div>
+    <div class="topbar">
+      <img src="../img/logo.svg">
+      <div><b>Jackx</b><span>كافيه · كفر الزيات</span></div>
+      <div class="cart">🛒 2</div>
+    </div>
+    <div class="content"><div class="h1">لوحة التحكم</div><div class="muted">كل حاجة هنا بتتحفظ على الجهاز فورًا.</div><div class="btn" style="margin-top:10px">الأصناف والأسعار</div><div class="btn" style="margin-top:10px">العروض</div><div class="btn" style="margin-top:10px">الحجوزات</div><div class="btn" style="margin-top:10px">الطلبات</div><div class="btn" style="margin-top:10px">الأعضاء والحسابات</div><div class="btn" style="margin-top:10px">الإعدادات</div><div class="card" style="margin-top:14px"><div class="row"><b style="flex:1">أحمد — 20/12 8 م</b><span class="pill">جديد</span></div><div class="muted">0102 339 4466 · 4 أفراد</div></div><div class="card" style="margin-top:10px"><div class="row"><b style="flex:1">175 ج.م — دليفري</b><span class="pill ok">مقبول</span></div><div class="muted">كابتشينو ×2 · تشيز كيك ×1</div></div></div>
+    <div class="navbar"><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">الرئيسية</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">المنيو</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حجز</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">طلباتي</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#e8c552">حسابي</span></div>
+  </div>
+  <div class="label">لوحة التحكم</div>
+</div><div class="frame">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▮</span></div>
+    <div class="topbar">
+      <img src="../img/logo.svg">
+      <div><b>Jackx</b><span>كافيه · كفر الزيات</span></div>
+      <div class="cart">🛒 2</div>
+    </div>
+    <div class="content"><div class="card" style=""><div style="text-align:center;padding:6px 0">
+      <img src="../img/logo.svg" style="width:96px;height:96px;border-radius:24px;margin:0 auto">
+      <div class="gold-bold" style="margin-top:10px">Jackx — كافيه</div>
+      <div class="muted">الإصدار 1.0.1 (2)</div>
+      <div style="height:14px"></div>
+      <div style="font-weight:700;font-size:13px">تصميم وتطوير VIZORA Creative Media</div>
+      <div style="height:8px"></div>
+      <div class="muted">كل الحقوق محفوظة © 2026</div>
+    </div></div><div class="btn" style="margin-top:12px">تحقق من التحديثات</div></div>
+    <div class="navbar"><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">الرئيسية</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">المنيو</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">حجز</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#a4a4ad">طلباتي</span><span style="flex:1;text-align:center;padding:12px 0;font-size:12px;font-weight:700;color:#e8c552">حسابي</span></div>
+  </div>
+  <div class="label">عن التطبيق</div>
+</div></div></body></html>
