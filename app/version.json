@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "latest_version": "1.0.3",
- "version_code": 4,
- "versionName": "1.0.3",
- "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.0.3.apk",
- "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.0.3.apk",
- "bytes": 1350403,
- "sha256": "8a8d6dbc73e0720734d6de958f5f5fe7bded09c4cf51e24749244d26a4ebc0b8",
- "notes": "منيو ٣ أقسام (ساخنة/ساقعة/شيشة) + تحديث المنيو تلقائي على الأجهزة القديمة"
+ "latest_version": "1.0.4",
+ "version_code": 5,
+ "versionName": "1.0.4",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.0.4.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.0.4.apk",
+ "bytes": 1354499,
+ "sha256": "47ffc2346fe8cc81a9fa826e3d9dc60ff7c8e9234c6b18f973e0f86049c6f268",
+ "notes": "صور الأصناف من لوحة الإدارة + حجز كضيف + تنبيه الأسعار التجريبية في اللوحة"
 }
