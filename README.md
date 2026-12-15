@@ -6,4 +6,4 @@
 - `/app/` — صفحة تحميل التطبيق + ملف APK + `version.json`
 - `/privacy.html` — سياسة الخصوصية
 
-تصميم وتطوير VIZORA MARKETING
+تصميم وتطوير VIZORA Creative Media
