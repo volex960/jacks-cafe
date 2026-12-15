@@ -109,10 +109,10 @@
   }
   .dish:hover{border-color:rgba(201,162,39,.45); transform:translateY(-2px)}
   .dish-art{
-    width:62px; height:62px; flex:0 0 62px; border-radius:14px; display:grid; place-items:center;
-    background:radial-gradient(circle at 30% 25%,rgba(232,197,82,.20),rgba(201,162,39,.05));
-    border:1px solid rgba(201,162,39,.22);
+    width:86px; height:86px; flex:0 0 86px; border-radius:14px; overflow:hidden;
+    border:1px solid rgba(201,162,39,.22); background:#1f1f24;
   }
+  .dish-art img{width:100%; height:100%; object-fit:cover; display:block}
   .dish-body{min-width:0; flex:1}
   .dish h4{margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
   .dish p{margin:2px 0 8px; color:var(--muted); font-size:13px; line-height:1.5}
@@ -237,7 +237,7 @@
       <div class="tabs" role="tablist"><button class="tab is-on" data-cat="hot">قهوة ساخنة</button><button class="tab" data-cat="cold">مشروبات باردة</button><button class="tab" data-cat="shake">ميلك شيك وسموذي</button><button class="tab" data-cat="dessert">حلويات</button><button class="tab" data-cat="sandwich">ساندويتشات</button></div>
       <div class="panel" data-panel="hot">
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h1.jpg" alt="قهوة تركي" loading="lazy"></div>
           <div class="dish-body">
             <h4>قهوة تركي<span class="tag">الأكثر طلبًا</span></h4>
             <p>بن محمّص على الرملة</p>
@@ -245,7 +245,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h2.jpg" alt="إسبريسو سنجل" loading="lazy"></div>
           <div class="dish-body">
             <h4>إسبريسو سنجل</h4>
             <p>شوت مركز من بن الأرابيكا</p>
@@ -253,7 +253,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h3.jpg" alt="إسبريسو دوبل" loading="lazy"></div>
           <div class="dish-body">
             <h4>إسبريسو دوبل</h4>
             <p>شوتين مركزين</p>
@@ -261,7 +261,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h4.jpg" alt="أمريكانو" loading="lazy"></div>
           <div class="dish-body">
             <h4>أمريكانو</h4>
             <p>إسبريسو ومياه ساخنة</p>
@@ -269,7 +269,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h5.jpg" alt="كابتشينو" loading="lazy"></div>
           <div class="dish-body">
             <h4>كابتشينو<span class="tag">الأكثر طلبًا</span></h4>
             <p>إسبريسو مع رغوة لبن ناعمة</p>
@@ -277,7 +277,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h6.jpg" alt="لاتيه" loading="lazy"></div>
           <div class="dish-body">
             <h4>لاتيه</h4>
             <p>إسبريسو وحليب مبخّر</p>
@@ -285,7 +285,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h7.jpg" alt="موكا ساخنة" loading="lazy"></div>
           <div class="dish-body">
             <h4>موكا ساخنة</h4>
             <p>قهوة وشوكولاتة وحليب</p>
@@ -293,7 +293,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h8.jpg" alt="فلات وايت" loading="lazy"></div>
           <div class="dish-body">
             <h4>فلات وايت</h4>
             <p>قهوة مركزة وحليب مخملي</p>
@@ -301,7 +301,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h9.jpg" alt="نسكافيه" loading="lazy"></div>
           <div class="dish-body">
             <h4>نسكافيه</h4>
             <p>نسكافيه بالحليب</p>
@@ -309,7 +309,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h10.jpg" alt="قهوة فرنساوي" loading="lazy"></div>
           <div class="dish-body">
             <h4>قهوة فرنساوي</h4>
             <p>قهوة بالحليب على الطريقة الفرنسية</p>
@@ -317,7 +317,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h11.jpg" alt="شاي" loading="lazy"></div>
           <div class="dish-body">
             <h4>شاي</h4>
             <p>شاي كشري</p>
@@ -325,7 +325,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-art"><img src="img/h12.jpg" alt="شاي بالنعناع" loading="lazy"></div>
           <div class="dish-body">
             <h4>شاي بالنعناع</h4>
             <p>شاي طازج بالنعناع البلدي</p>
@@ -335,7 +335,7 @@
       </div>
       <div class="panel is-hidden" data-panel="cold">
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c1.jpg" alt="آيس كوفي" loading="lazy"></div>
           <div class="dish-body">
             <h4>آيس كوفي<span class="tag">الأكثر طلبًا</span></h4>
             <p>قهوة مثلجة بالحليب</p>
@@ -343,7 +343,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c2.jpg" alt="آيس لاتيه" loading="lazy"></div>
           <div class="dish-body">
             <h4>آيس لاتيه</h4>
             <p>إسبريسو وحليب مثلج</p>
@@ -351,7 +351,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c3.jpg" alt="آيس موكا" loading="lazy"></div>
           <div class="dish-body">
             <h4>آيس موكا</h4>
             <p>قهوة وشوكولاتة وثلج</p>
@@ -359,7 +359,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c4.jpg" alt="فرابتشينو" loading="lazy"></div>
           <div class="dish-body">
             <h4>فرابتشينو</h4>
             <p>قهوة مخفوقة بالكريمة</p>
@@ -367,7 +367,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c5.jpg" alt="آيس كراميل ماكياتو" loading="lazy"></div>
           <div class="dish-body">
             <h4>آيس كراميل ماكياتو</h4>
             <p>كراميل وقهوة وحليب مثلج</p>
@@ -375,7 +375,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c6.jpg" alt="موهيتو نعناع" loading="lazy"></div>
           <div class="dish-body">
             <h4>موهيتو نعناع</h4>
             <p>ليمون ونعناع وصودا</p>
@@ -383,7 +383,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c7.jpg" alt="ليمون بالنعناع" loading="lazy"></div>
           <div class="dish-body">
             <h4>ليمون بالنعناع</h4>
             <p>عصير ليمون طازج</p>
@@ -391,7 +391,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c8.jpg" alt="عصير برتقال فريش" loading="lazy"></div>
           <div class="dish-body">
             <h4>عصير برتقال فريش</h4>
             <p>برتقال معصور في المكان</p>
@@ -399,7 +399,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-art"><img src="img/c9.jpg" alt="بلو بيري بارد" loading="lazy"></div>
           <div class="dish-body">
             <h4>بلو بيري بارد</h4>
             <p>مشروب بارز بطبقات ملونة</p>
@@ -409,7 +409,7 @@
       </div>
       <div class="panel is-hidden" data-panel="shake">
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-art"><img src="img/s1.jpg" alt="ميلك شيك شوكولاتة" loading="lazy"></div>
           <div class="dish-body">
             <h4>ميلك شيك شوكولاتة</h4>
             <p>حليب وآيس كريم شوكولاتة</p>
@@ -417,7 +417,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-art"><img src="img/s2.jpg" alt="ميلك شيك أوريو" loading="lazy"></div>
           <div class="dish-body">
             <h4>ميلك شيك أوريو<span class="tag">الأكثر طلبًا</span></h4>
             <p>أوريو مخفوق بالحليب</p>
@@ -425,7 +425,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-art"><img src="img/s3.jpg" alt="ميلك شيك فراولة" loading="lazy"></div>
           <div class="dish-body">
             <h4>ميلك شيك فراولة</h4>
             <p>فراولة وحليب وآيس كريم</p>
@@ -433,7 +433,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-art"><img src="img/s4.jpg" alt="سموذي مانجو" loading="lazy"></div>
           <div class="dish-body">
             <h4>سموذي مانجو</h4>
             <p>مانجو طبيعي مخفوق</p>
@@ -441,7 +441,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-art"><img src="img/s5.jpg" alt="سموذي فراولة" loading="lazy"></div>
           <div class="dish-body">
             <h4>سموذي فراولة</h4>
             <p>فراولة ولبن زبادي</p>
@@ -451,7 +451,7 @@
       </div>
       <div class="panel is-hidden" data-panel="dessert">
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-art"><img src="img/d1.jpg" alt="تشيز كيك" loading="lazy"></div>
           <div class="dish-body">
             <h4>تشيز كيك</h4>
             <p>قطعة تشيز كيك بارد</p>
@@ -459,7 +459,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-art"><img src="img/d2.jpg" alt="مولتن كيك" loading="lazy"></div>
           <div class="dish-body">
             <h4>مولتن كيك<span class="tag">الأكثر طلبًا</span></h4>
             <p>كيك شوكولاتة سائل من جوه</p>
@@ -467,7 +467,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-art"><img src="img/d3.jpg" alt="براوني بالآيس كريم" loading="lazy"></div>
           <div class="dish-body">
             <h4>براوني بالآيس كريم</h4>
             <p>براوني سخن مع آيس كريم فانيليا</p>
@@ -475,7 +475,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-art"><img src="img/d4.jpg" alt="كريب نوتيلا" loading="lazy"></div>
           <div class="dish-body">
             <h4>كريب نوتيلا</h4>
             <p>كريب محشو نوتيلا وبندق</p>
@@ -483,7 +483,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-art"><img src="img/d5.jpg" alt="وافل شوكولاتة" loading="lazy"></div>
           <div class="dish-body">
             <h4>وافل شوكولاتة</h4>
             <p>وافل طازج بصوص الشوكولاتة</p>
@@ -491,7 +491,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-art"><img src="img/d6.jpg" alt="أم علي" loading="lazy"></div>
           <div class="dish-body">
             <h4>أم علي</h4>
             <p>طبق أم علي باللبن والمكسرات</p>
@@ -501,7 +501,7 @@
       </div>
       <div class="panel is-hidden" data-panel="sandwich">
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-art"><img src="img/w1.jpg" alt="كلوب ساندويتش" loading="lazy"></div>
           <div class="dish-body">
             <h4>كلوب ساندويتش</h4>
             <p>فراخ وجبنة وخضار مع بطاطس</p>
@@ -509,7 +509,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-art"><img src="img/w2.jpg" alt="تشيكن شيش" loading="lazy"></div>
           <div class="dish-body">
             <h4>تشيكن شيش</h4>
             <p>شيش طاووق في خبز صاج</p>
@@ -517,7 +517,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-art"><img src="img/w3.jpg" alt="تونة" loading="lazy"></div>
           <div class="dish-body">
             <h4>تونة</h4>
             <p>تونة ومايونيز وخس</p>
@@ -525,7 +525,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-art"><img src="img/w4.jpg" alt="جبنة مشوية" loading="lazy"></div>
           <div class="dish-body">
             <h4>جبنة مشوية</h4>
             <p>جبنة رومي مشوية في العيش</p>
@@ -533,7 +533,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-art"><img src="img/w5.jpg" alt="برجر لحم" loading="lazy"></div>
           <div class="dish-body">
             <h4>برجر لحم<span class="tag">الأكثر طلبًا</span></h4>
             <p>برجر لحم وجبنة وصوص خاص</p>
@@ -541,7 +541,7 @@
           </div>
         </article>
         <article class="dish">
-          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-art"><img src="img/w6.jpg" alt="برجر فراخ" loading="lazy"></div>
           <div class="dish-body">
             <h4>برجر فراخ</h4>
             <p>برجر فراخ مقرمش</p>
@@ -665,7 +665,7 @@
     <div class="fname lat">JACKX</div>
     <div>شارع أبو عوف، كفر الزيات، الغربية · 0102 339 4466</div>
     <div>يوميًا من 10 صباحًا حتى 2 بعد منتصف الليل</div>
-    <div class="sig">تصميم وتطوير <b>VIZORA MARKETING</b> — الإصدار 1.0</div>
+    <div class="sig">تصميم وتطوير <b>VIZORA MARKETING</b> — الإصدار 1.1<br>كل الحقوق محفوظة © 2026</div>
   </div>
 </footer>
 
