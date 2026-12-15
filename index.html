@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacks Cafe — كافيه كفر الزيات | المنيو والأسعار</title>
+<meta name="description" content="منيو Jacks Cafe في كفر الزيات بالأسعار: قهوة ساخنة وباردة، ميلك شيك، حلويات وساندويتشات. احجز طرابزيتك أو اطلب من التطبيق.">
+<meta name="theme-color" content="#0e0e10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jacks Cafe — كافيه كفر الزيات">
+<meta property="og:description" content="منيو Jacks Cafe في كفر الزيات بالأسعار: قهوة ساخنة وباردة، ميلك شيك، حلويات وساندويتشات. احجز طرابزيتك أو اطلب من التطبيق.">
+<meta property="og:image" content="https://volex960.github.io/jacks-cafe/logo.svg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Jacks Cafe", "alternateName": "جاكس كافيه", "description": "كافيه في كفر الزيات — قهوة ومشروبات وحلويات وساندويتشات مع حجز طرابيزات وطلبات.", "telephone": "+201023394466", "priceRange": "15-110 EGP", "servesCuisine": ["قهوة", "مشروبات", "حلويات", "ساندويتشات"], "address": {"@type": "PostalAddress", "streetAddress": "شارع أبو عوف", "addressLocality": "كفر الزيات", "addressRegion": "الغربية", "addressCountry": "EG"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "02:00"}], "url": "https://volex960.github.io/jacks-cafe/", "hasMenu": "https://volex960.github.io/jacks-cafe/#menu"}</script>
+<style>
+  :root{
+    --bg:#0e0e10; --panel:#17171a; --panel2:#1f1f24;
+    --gold:#c9a227; --gold2:#e8c552; --text:#f2f2f4; --muted:#a4a4ad; --line:#2b2b32;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Tajawal","Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .lat{font-family:"Playfair Display",Georgia,serif}
+  a{color:inherit; text-decoration:none}
+  img,svg{display:block}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+
+  /* header */
+  .top{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,14,16,.86); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{display:flex; align-items:center; gap:14px; height:66px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800}
+  .brand svg{width:36px; height:36px}
+  .brand b{font-size:17px; letter-spacing:.4px}
+  .brand span{color:var(--gold2); font-size:12px; display:block; margin-top:-6px}
+  nav.links{display:flex; gap:22px; margin-inline-start:auto; font-size:14px; color:var(--muted)}
+  nav.links a:hover{color:var(--gold2)}
+  .top-cta{
+    background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1400;
+    font-weight:700; padding:9px 18px; border-radius:999px; font-size:14px;
+  }
+  @media(max-width:760px){ nav.links{display:none} }
+
+  /* hero */
+  .hero{padding:64px 0 40px; position:relative; overflow:hidden}
+  .hero:before{
+    content:""; position:absolute; inset:-40% -10% auto -10%; height:520px;
+    background:radial-gradient(closest-side,rgba(201,162,39,.16),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-in{display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; position:relative}
+  @media(max-width:820px){ .hero-in{grid-template-columns:1fr; gap:26px; text-align:center} }
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--gold2);
+    border:1px solid rgba(201,162,39,.35); background:rgba(201,162,39,.08);
+    padding:5px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  h1{font-size:clamp(30px,5vw,50px); line-height:1.2; margin:0 0 10px; font-weight:800}
+  h1 .lat{color:var(--gold2)}
+  .hero p{color:var(--muted); font-size:17px; margin:0 0 26px; max-width:46ch}
+  @media(max-width:820px){ .hero p{margin-inline:auto} }
+  .btns{display:flex; gap:12px; flex-wrap:wrap}
+  @media(max-width:820px){ .btns{justify-content:center} }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:14px 26px; border-radius:14px;
+    font-weight:700; font-size:16px; border:1px solid transparent;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1400; box-shadow:0 10px 26px rgba(201,162,39,.22)}
+  .btn-ghost{border-color:var(--line); background:var(--panel); color:var(--text)}
+  .btn:active{transform:translateY(1px)}
+  .hero-art{display:flex; justify-content:center}
+  .hero-art svg{width:min(320px,72vw); height:auto; filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+  .facts{display:flex; gap:26px; flex-wrap:wrap; margin-top:34px; color:var(--muted); font-size:14px}
+  .facts b{color:var(--text); font-size:16px; display:block}
+  @media(max-width:820px){ .facts{justify-content:center} }
+
+  /* sections */
+  section{padding:54px 0; border-top:1px solid var(--line)}
+  .sec-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:26px; flex-wrap:wrap}
+  h2{font-size:clamp(22px,3.4vw,30px); margin:0; font-weight:800}
+  h2 em{font-style:normal; color:var(--gold2)}
+  .sec-head p{color:var(--muted); margin:6px 0 0; font-size:15px}
+
+  /* menu */
+  .tabs{display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; margin-bottom:22px; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    white-space:nowrap; background:var(--panel); color:var(--muted); border:1px solid var(--line);
+    padding:10px 18px; border-radius:999px; font-family:inherit; font-size:14px; font-weight:500; cursor:pointer;
+  }
+  .tab.is-on{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1400; border-color:transparent; font-weight:700}
+  .panel{display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:16px}
+  .panel.is-hidden{display:none}
+  .dish{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r);
+    display:flex; gap:14px; padding:14px; align-items:center;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .dish:hover{border-color:rgba(201,162,39,.45); transform:translateY(-2px)}
+  .dish-art{
+    width:62px; height:62px; flex:0 0 62px; border-radius:14px; display:grid; place-items:center;
+    background:radial-gradient(circle at 30% 25%,rgba(232,197,82,.20),rgba(201,162,39,.05));
+    border:1px solid rgba(201,162,39,.22);
+  }
+  .dish-body{min-width:0; flex:1}
+  .dish h4{margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .dish p{margin:2px 0 8px; color:var(--muted); font-size:13px; line-height:1.5}
+  .tag{
+    font-size:10px; font-weight:700; color:#1a1400; background:var(--gold2);
+    padding:2px 7px; border-radius:6px; white-space:nowrap;
+  }
+  .dish-foot{display:flex; align-items:center; justify-content:space-between}
+  .price{color:var(--gold2); font-weight:800; font-size:17px}
+  .price i{font-style:normal; font-size:11px; color:var(--muted); font-weight:500}
+
+  /* offers */
+  .offers{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px}
+  .offer{
+    position:relative; background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:var(--r); padding:24px 20px;
+  }
+  .offer-badge{
+    position:absolute; top:-11px; inset-inline-start:20px; font-size:11px; font-weight:700;
+    background:var(--gold); color:#1a1400; padding:3px 12px; border-radius:999px;
+  }
+  .offer h3{margin:6px 0 4px; font-size:19px}
+  .offer p{margin:0 0 14px; color:var(--muted); font-size:14px}
+  .offer-price{display:flex; align-items:baseline; gap:8px}
+  .offer-price b{color:var(--gold2); font-size:26px}
+  .offer-price i{font-style:normal; color:var(--muted); font-size:12px}
+  .offer-price s{color:#6f6f78; font-size:14px; margin-inline-start:auto}
+
+  /* place */
+  .place{display:grid; grid-template-columns:1fr 1.1fr; gap:22px; align-items:stretch}
+  @media(max-width:820px){ .place{grid-template-columns:1fr} }
+  .info-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:8px 22px}
+  .info-row{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); align-items:flex-start}
+  .info-row:last-child{border-bottom:0}
+  .info-ic{width:38px; height:38px; flex:0 0 38px; border-radius:11px; display:grid; place-items:center;
+    background:rgba(201,162,39,.10); border:1px solid rgba(201,162,39,.22)}
+  .info-row b{display:block; font-size:14px; margin-bottom:2px}
+  .info-row span{color:var(--muted); font-size:14px}
+  .map{border:1px solid var(--line); border-radius:var(--r); overflow:hidden; min-height:330px; background:var(--panel)}
+  .map iframe{width:100%; height:100%; min-height:330px; border:0; filter:grayscale(.25) contrast(1.05)}
+
+  /* app */
+  .app-band{
+    background:linear-gradient(150deg,rgba(201,162,39,.12),rgba(23,23,26,.9) 45%);
+    border:1px solid rgba(201,162,39,.28); border-radius:24px; padding:38px; margin:8px 0;
+    display:grid; grid-template-columns:1.2fr .8fr; gap:26px; align-items:center;
+  }
+  @media(max-width:820px){ .app-band{grid-template-columns:1fr; padding:26px; text-align:center} }
+  .app-band h2{margin-bottom:8px}
+  .app-band ul{margin:0 0 22px; padding:0; list-style:none; color:var(--muted); font-size:15px}
+  .app-band li{padding:4px 0 4px 0}
+  .app-band li:before{content:"✦"; color:var(--gold2); margin-inline-end:9px; font-size:12px}
+  .phone{
+    width:190px; margin:0 auto; border:8px solid #26262c; border-radius:34px; background:#0a0a0c;
+    aspect-ratio:9/18.5; box-shadow:0 24px 60px rgba(0,0,0,.55); display:grid; place-items:center; overflow:hidden;
+  }
+  .phone svg{width:70%; height:auto}
+
+  /* contact + footer */
+  .contact{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+  .ccard{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:22px; text-align:center}
+  .ccard svg{margin:0 auto 10px}
+  .ccard b{display:block; margin-bottom:2px}
+  .ccard span{color:var(--muted); font-size:14px; direction:ltr; display:inline-block}
+  footer{border-top:1px solid var(--line); padding:34px 0 46px; text-align:center; color:#6f6f78; font-size:13px}
+  footer .fname{color:var(--text); font-weight:700; font-size:16px; margin-bottom:4px}
+  footer .sig{margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; letter-spacing:.2px}
+  footer .sig b{color:var(--gold2); font-weight:700}
+  .wa-float{
+    position:fixed; inset-inline-end:18px; bottom:18px; z-index:60; width:56px; height:56px; border-radius:50%;
+    background:#25d366; display:grid; place-items:center; box-shadow:0 10px 26px rgba(37,211,102,.35);
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
+        <circle cx="256" cy="256" r="230" fill="none" stroke="#c9a227" stroke-width="16" opacity=".5"/>
+        <g fill="none" stroke="#e8c552" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M170 210h150v66a75 75 0 0 1-75 75a75 75 0 0 1-75-75z"/>
+          <path d="M320 232h26a30 30 0 0 1 0 60h-26"/>
+        </g>
+      </svg>
+      <div><b class="lat">JACKS CAFE</b><span>كفر الزيات</span></div>
+    </a>
+    <nav class="links">
+      <a href="#menu">المنيو</a>
+      <a href="#offers">العروض</a>
+      <a href="#place">مكاننا</a>
+      <a href="#app">التطبيق</a>
+    </nav>
+    <a class="top-cta" href="https://wa.me/201023394466" target="_blank" rel="noopener">احجز واتساب</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">☕ مفتوح يوميًا حتى 2 بعد منتصف الليل</span>
+        <h1>قهوة على أصولها في <span class="lat">Jacks Cafe</span></h1>
+        <p>بن مختار، حلويات تتعمل طازة، وساندويتشات تسد الجوع — في شارع أبو عوف بكفر الزيات. احجز طرابزيتك أو اطلب من التطبيق.</p>
+        <div class="btns">
+          <a class="btn btn-gold" href="#app">حمّل التطبيق</a>
+          <a class="btn btn-ghost" href="#menu">شوف المنيو</a>
+        </div>
+        <div class="facts">
+          <div><b>38</b> صنف في المنيو</div>
+          <div><b>10ص – 2ص</b> كل يوم</div>
+          <div><b>0102 339 4466</b> للحجز والطلب</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 512 512" role="img" aria-label="شعار Jacks Cafe">
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e8c552"/><stop offset="1" stop-color="#c9a227"/></linearGradient></defs>
+          <rect width="512" height="512" rx="112" fill="#17171a" stroke="#2b2b32" stroke-width="4"/>
+          <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gg)" stroke-width="6" opacity=".55"/>
+          <g fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M176 214h150v66a75 75 0 0 1-75 75a75 75 0 0 1-75-75z"/>
+            <path d="M326 232h26a30 30 0 0 1 0 60h-26"/>
+            <path d="M214 186c0-16 14-18 14-34M254 186c0-16 14-18 14-34M294 186c0-16 14-18 14-34"/>
+          </g>
+          <text x="256" y="432" font-family="Georgia,serif" font-size="62" letter-spacing="9" fill="url(#gg)" text-anchor="middle">JACKS</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>المنيو <em>كامل بالأسعار</em></h2>
+          <p>اختار القسم اللي يعجبك — كل الأسعار بالجنيه المصري.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://wa.me/201023394466" target="_blank" rel="noopener">اطلب على واتساب</a>
+      </div>
+      <div class="tabs" role="tablist"><button class="tab is-on" data-cat="hot">قهوة ساخنة</button><button class="tab" data-cat="cold">مشروبات باردة</button><button class="tab" data-cat="shake">ميلك شيك وسموذي</button><button class="tab" data-cat="dessert">حلويات</button><button class="tab" data-cat="sandwich">ساندويتشات</button></div>
+      <div class="panel" data-panel="hot">
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>قهوة تركي<span class="tag">الأكثر طلبًا</span></h4>
+            <p>بن محمّص على الرملة</p>
+            <div class="dish-foot"><span class="price">25 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>إسبريسو سنجل</h4>
+            <p>شوت مركز من بن الأرابيكا</p>
+            <div class="dish-foot"><span class="price">30 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>إسبريسو دوبل</h4>
+            <p>شوتين مركزين</p>
+            <div class="dish-foot"><span class="price">38 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>أمريكانو</h4>
+            <p>إسبريسو ومياه ساخنة</p>
+            <div class="dish-foot"><span class="price">40 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>كابتشينو<span class="tag">الأكثر طلبًا</span></h4>
+            <p>إسبريسو مع رغوة لبن ناعمة</p>
+            <div class="dish-foot"><span class="price">50 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>لاتيه</h4>
+            <p>إسبريسو وحليب مبخّر</p>
+            <div class="dish-foot"><span class="price">55 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>موكا ساخنة</h4>
+            <p>قهوة وشوكولاتة وحليب</p>
+            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>فلات وايت</h4>
+            <p>قهوة مركزة وحليب مخملي</p>
+            <div class="dish-foot"><span class="price">58 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>نسكافيه</h4>
+            <p>نسكافيه بالحليب</p>
+            <div class="dish-foot"><span class="price">30 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>قهوة فرنساوي</h4>
+            <p>قهوة بالحليب على الطريقة الفرنسية</p>
+            <div class="dish-foot"><span class="price">35 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>شاي</h4>
+            <p>شاي كشري</p>
+            <div class="dish-foot"><span class="price">15 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <div class="dish-body">
+            <h4>شاي بالنعناع</h4>
+            <p>شاي طازج بالنعناع البلدي</p>
+            <div class="dish-foot"><span class="price">20 <i>ج.م</i></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="panel is-hidden" data-panel="cold">
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>آيس كوفي<span class="tag">الأكثر طلبًا</span></h4>
+            <p>قهوة مثلجة بالحليب</p>
+            <div class="dish-foot"><span class="price">55 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>آيس لاتيه</h4>
+            <p>إسبريسو وحليب مثلج</p>
+            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>آيس موكا</h4>
+            <p>قهوة وشوكولاتة وثلج</p>
+            <div class="dish-foot"><span class="price">65 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>فرابتشينو</h4>
+            <p>قهوة مخفوقة بالكريمة</p>
+            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>آيس كراميل ماكياتو</h4>
+            <p>كراميل وقهوة وحليب مثلج</p>
+            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>موهيتو نعناع</h4>
+            <p>ليمون ونعناع وصودا</p>
+            <div class="dish-foot"><span class="price">55 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>ليمون بالنعناع</h4>
+            <p>عصير ليمون طازج</p>
+            <div class="dish-foot"><span class="price">40 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>عصير برتقال فريش</h4>
+            <p>برتقال معصور في المكان</p>
+            <div class="dish-foot"><span class="price">50 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <div class="dish-body">
+            <h4>بلو بيري بارد</h4>
+            <p>مشروب بارز بطبقات ملونة</p>
+            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="panel is-hidden" data-panel="shake">
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-body">
+            <h4>ميلك شيك شوكولاتة</h4>
+            <p>حليب وآيس كريم شوكولاتة</p>
+            <div class="dish-foot"><span class="price">65 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-body">
+            <h4>ميلك شيك أوريو<span class="tag">الأكثر طلبًا</span></h4>
+            <p>أوريو مخفوق بالحليب</p>
+            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-body">
+            <h4>ميلك شيك فراولة</h4>
+            <p>فراولة وحليب وآيس كريم</p>
+            <div class="dish-foot"><span class="price">65 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-body">
+            <h4>سموذي مانجو</h4>
+            <p>مانجو طبيعي مخفوق</p>
+            <div class="dish-foot"><span class="price">65 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12h18l-2 22H13z"/><path d="M14 6c3 4 9 4 12 0"/><path d="M20 6v6"/></svg></div>
+          <div class="dish-body">
+            <h4>سموذي فراولة</h4>
+            <p>فراولة ولبن زبادي</p>
+            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="panel is-hidden" data-panel="dessert">
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-body">
+            <h4>تشيز كيك</h4>
+            <p>قطعة تشيز كيك بارد</p>
+            <div class="dish-foot"><span class="price">75 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-body">
+            <h4>مولتن كيك<span class="tag">الأكثر طلبًا</span></h4>
+            <p>كيك شوكولاتة سائل من جوه</p>
+            <div class="dish-foot"><span class="price">80 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-body">
+            <h4>براوني بالآيس كريم</h4>
+            <p>براوني سخن مع آيس كريم فانيليا</p>
+            <div class="dish-foot"><span class="price">85 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-body">
+            <h4>كريب نوتيلا</h4>
+            <p>كريب محشو نوتيلا وبندق</p>
+            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-body">
+            <h4>وافل شوكولاتة</h4>
+            <p>وافل طازج بصوص الشوكولاتة</p>
+            <div class="dish-foot"><span class="price">75 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h28v10H6z"/><path d="M6 26c4-6 10-6 14 0 4-6 10-6 14 0"/><path d="M20 6v8"/></svg></div>
+          <div class="dish-body">
+            <h4>أم علي</h4>
+            <p>طبق أم علي باللبن والمكسرات</p>
+            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="panel is-hidden" data-panel="sandwich">
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-body">
+            <h4>كلوب ساندويتش</h4>
+            <p>فراخ وجبنة وخضار مع بطاطس</p>
+            <div class="dish-foot"><span class="price">90 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-body">
+            <h4>تشيكن شيش</h4>
+            <p>شيش طاووق في خبز صاج</p>
+            <div class="dish-foot"><span class="price">85 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-body">
+            <h4>تونة</h4>
+            <p>تونة ومايونيز وخس</p>
+            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-body">
+            <h4>جبنة مشوية</h4>
+            <p>جبنة رومي مشوية في العيش</p>
+            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-body">
+            <h4>برجر لحم<span class="tag">الأكثر طلبًا</span></h4>
+            <p>برجر لحم وجبنة وصوص خاص</p>
+            <div class="dish-foot"><span class="price">110 <i>ج.م</i></span></div>
+          </div>
+        </article>
+        <article class="dish">
+          <div class="dish-art"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14c0-5 6-8 15-8s15 3 15 8z"/><path d="M5 20h30M5 26h30"/><path d="M5 26c0 3 6 5 15 5s15-2 15-5"/></svg></div>
+          <div class="dish-body">
+            <h4>برجر فراخ</h4>
+            <p>برجر فراخ مقرمش</p>
+            <div class="dish-foot"><span class="price">95 <i>ج.م</i></span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="offers">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>عروض <em>الفترة</em></h2>
+          <p>عروض بتتغير — تابع التطبيق عشان تعرف الجديد أول واحد.</p>
+        </div>
+      </div>
+      <div class="offers">
+      <article class="offer">
+        <span class="offer-badge">حتى 12 ظهرًا</span>
+        <h3>عرض الصبح</h3>
+        <p>أي مشروب ساخن + كرواسون</p>
+        <div class="offer-price"><b>65</b> <i>ج.م</i> <s>90</s></div>
+      </article>
+      <article class="offer">
+        <span class="offer-badge">طول اليوم</span>
+        <h3>عرض الثنائي</h3>
+        <p>أي مشروبين باردين</p>
+        <div class="offer-price"><b>110</b> <i>ج.م</i> <s>130</s></div>
+      </article>
+      <article class="offer">
+        <span class="offer-badge">من 6 م</span>
+        <h3>عرض الحلو</h3>
+        <p>قطعة حلويات + أي قهوة ساخنة</p>
+        <div class="offer-price"><b>95</b> <i>ج.م</i> <s>125</s></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="place">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>مكاننا <em>ومواعيدنا</em></h2>
+          <p>تعالى اقعد معانا في شارع أبو عوف، أو كلمنا ونوصلك.</p>
+        </div>
+      </div>
+      <div class="place">
+        <div class="info-card">
+          <div class="info-row">
+            <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+            <div><b>العنوان</b><span>شارع أبو عوف، كفر الزيات، الغربية</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+            <div><b>المواعيد</b><span>يوميًا من 10 صباحًا حتى 2 بعد منتصف الليل</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg></div>
+            <div><b>التليفون</b><span><a href="tel:+201023394466">0102 339 4466</a></span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18"/></svg></div>
+            <div><b>الحجز</b><span>حجز طرابيزة من التطبيق أو على واتساب</span></div>
+          </div>
+        </div>
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=Jackx+Cafe+Kafr+El+Zayat&z=15&output=embed" title="موقع Jacks Cafe على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="app">
+    <div class="wrap">
+      <div class="app-band">
+        <div>
+          <h2>تطبيق <span class="lat">Jacks Cafe</span></h2>
+          <ul>
+            <li>المنيو كامل بالأسعار وصور الأصناف</li>
+            <li>حجز طرابيزة في 10 ثواني</li>
+            <li>اطلب تيك أواي أو دليفري وتابع طلبك</li>
+            <li>العروض أول ما تنزل</li>
+            <li>حسابك وحجوزاتك وطلباتك في مكان واحد</li>
+          </ul>
+          <div class="btns">
+            <a class="btn btn-gold" href="app/">تحميل APK للأندرويد</a>
+            <a class="btn btn-ghost" href="https://wa.me/201023394466" target="_blank" rel="noopener">اسأل على واتساب</a>
+          </div>
+        </div>
+        <div class="phone">
+          <svg viewBox="0 0 512 512" aria-hidden="true">
+            <circle cx="256" cy="256" r="200" fill="none" stroke="#c9a227" stroke-width="10" opacity=".5"/>
+            <g fill="none" stroke="#e8c552" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M180 216h150v66a75 75 0 0 1-75 75a75 75 0 0 1-75-75z"/>
+              <path d="M330 234h26a30 30 0 0 1 0 60h-26"/>
+            </g>
+            <text x="256" y="430" font-family="Georgia,serif" font-size="58" letter-spacing="8" fill="#e8c552" text-anchor="middle">JACKS</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>كلمنا <em>في أي وقت</em></h2><p>حجز، طلب، أو استفسار — إحنا على طول موجودين.</p></div></div>
+      <div class="contact">
+        <a class="ccard" href="https://wa.me/201023394466" target="_blank" rel="noopener">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <b>واتساب</b><span>0102 339 4466</span>
+        </a>
+        <a class="ccard" href="tel:+201023394466">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg>
+          <b>اتصال</b><span>0102 339 4466</span>
+        </a>
+        <a class="ccard" href="https://maps.google.com/?q=Jackx+Cafe+Kafr+El+Zayat" target="_blank" rel="noopener">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <b>الموقع</b><span>افتح الخريطة</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fname lat">JACKS CAFE</div>
+    <div>شارع أبو عوف، كفر الزيات، الغربية · 0102 339 4466</div>
+    <div>يوميًا من 10 صباحًا حتى 2 بعد منتصف الليل</div>
+    <div class="sig">تصميم وتطوير <b>VIZORA MARKETING</b> — الإصدار 1.0</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201023394466" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#08320f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+</a>
+
+<script>
+  (function(){
+    var tabs = document.querySelectorAll('.tab');
+    var panels = document.querySelectorAll('.panel');
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        tabs.forEach(function(x){ x.classList.remove('is-on'); });
+        t.classList.add('is-on');
+        panels.forEach(function(p){ p.classList.toggle('is-hidden', p.dataset.panel !== t.dataset.cat); });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
