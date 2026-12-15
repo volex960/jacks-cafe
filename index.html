@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Jackx", "alternateName": "جاكس", "description": "كافيه في كفر الزيات — قهوة ومشروبات وحلويات وساندويتشات مع حجز طرابيزات وطلبات.", "telephone": "+201023394466", "priceRange": "15-110 EGP", "servesCuisine": ["قهوة", "مشروبات", "حلويات", "ساندويتشات"], "address": {"@type": "PostalAddress", "streetAddress": "شارع أبو عوف", "addressLocality": "كفر الزيات", "addressRegion": "الغربية", "addressCountry": "EG"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "02:00"}], "url": "https://volex960.github.io/jacks-cafe/", "hasMenu": "https://volex960.github.io/jacks-cafe/#menu"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Jackx", "alternateName": "جاكس كافيه", "description": "كافيه في كفر الزيات — قهوة ومشروبات وحلويات وساندويتشات مع حجز طرابيزات وطلبات.", "telephone": "+201023394466", "priceRange": "15-110 EGP", "servesCuisine": ["قهوة", "مشروبات", "حلويات", "ساندويتشات"], "address": {"@type": "PostalAddress", "streetAddress": "شارع أبو عوف", "addressLocality": "كفر الزيات", "addressRegion": "الغربية", "addressCountry": "EG"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "02:00"}], "url": "https://volex960.github.io/jacks-cafe/", "hasMenu": "https://volex960.github.io/jacks-cafe/#menu"}</script>
 <style>
   :root{
     --bg:#0e0e10; --panel:#17171a; --panel2:#1f1f24;
@@ -102,6 +102,14 @@
   .tab.is-on{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1400; border-color:transparent; font-weight:700}
   .panel{display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:16px}
   .panel.is-hidden{display:none}
+  .soon-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .soon{
+    background:var(--panel); border:1px dashed rgba(201,162,39,.4); border-radius:var(--r);
+    padding:26px 20px; text-align:center;
+  }
+  .soon-ic{display:flex; justify-content:center; margin-bottom:10px}
+  .soon h4{margin:0 0 4px; font-size:17px}
+  .soon p{margin:0; color:var(--muted); font-size:13px}
   .dish{
     background:var(--panel); border:1px solid var(--line); border-radius:var(--r);
     display:flex; gap:14px; padding:14px; align-items:center;
@@ -208,7 +216,7 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="kicker">☕ مفتوح يوميًا حتى 2 بعد منتصف الليل</span>
+        <span class="kicker">☕ مفتوح 24 ساعة معظم الأيام</span>
         <h1>قهوة على أصولها في <span class="lat">Jackx</span></h1>
         <p>بن مختار، حلويات تتعمل طازة، وساندويتشات تسد الجوع — في شارع أبو عوف بكفر الزيات. احجز طرابزيتك أو اطلب من التطبيق.</p>
         <div class="btns">
@@ -216,8 +224,8 @@
           <a class="btn btn-ghost" href="#menu">شوف المنيو</a>
         </div>
         <div class="facts">
-          <div><b>28</b> صنف في المنيو</div>
-          <div><b>10ص – 2ص</b> كل يوم</div>
+          <div><b>24 ساعة</b> شغالين معظم الأيام</div>
+          <div><b>3.8★</b> تقييم جوجل (4 مراجعات)</div>
           <div><b>0102 339 4466</b> للحجز والطلب</div>
         </div>
       </div>
@@ -230,239 +238,26 @@
       <div class="sec-head">
         <div>
           <h2>المنيو <em>كامل بالأسعار</em></h2>
-          <p>اختار القسم اللي يعجبك — كل الأسعار بالجنيه المصري.</p>
+          <p>بنحضّر المنيو والأسعار الرسمية — لحد ما تنزل، كلمنا على واتساب في أي وقت.</p>
         </div>
         <a class="btn btn-ghost" href="https://wa.me/201023394466" target="_blank" rel="noopener">اطلب على واتساب</a>
       </div>
-      <div class="tabs" role="tablist"><button class="tab is-on" data-cat="hot">مشروبات ساخنة</button><button class="tab" data-cat="cold">مشروبات ساقعة</button><button class="tab" data-cat="shisha">شيشة</button></div>
-      <div class="panel" data-panel="hot">
-        <article class="dish">
-          <div class="dish-art"><img src="img/h1.jpg" alt="قهوة تركي" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>قهوة تركي<span class="tag">الأكثر طلبًا</span></h4>
-            <p>بن محمّص على الرملة</p>
-            <div class="dish-foot"><span class="price">25 <i>ج.م</i></span></div>
-          </div>
+      <div class="tabs" role="tablist"></div>
+      <div class="panel soon-grid">
+        <article class="soon">
+          <div class="soon-ic"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <h4>مشروبات ساخنة</h4>
+          <p>المنيو والأسعار قريب</p>
         </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h2.jpg" alt="إسبريسو سنجل" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>إسبريسو سنجل</h4>
-            <p>شوت مركز من بن الأرابيكا</p>
-            <div class="dish-foot"><span class="price">30 <i>ج.م</i></span></div>
-          </div>
+        <article class="soon">
+          <div class="soon-ic"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
+          <h4>مشروبات ساقعة</h4>
+          <p>المنيو والأسعار قريب</p>
         </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h3.jpg" alt="إسبريسو دوبل" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>إسبريسو دوبل</h4>
-            <p>شوتين مركزين</p>
-            <div class="dish-foot"><span class="price">38 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h4.jpg" alt="أمريكانو" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>أمريكانو</h4>
-            <p>إسبريسو ومياه ساخنة</p>
-            <div class="dish-foot"><span class="price">40 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h5.jpg" alt="كابتشينو" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>كابتشينو<span class="tag">الأكثر طلبًا</span></h4>
-            <p>إسبريسو مع رغوة لبن ناعمة</p>
-            <div class="dish-foot"><span class="price">50 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h6.jpg" alt="لاتيه" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>لاتيه</h4>
-            <p>إسبريسو وحليب مبخّر</p>
-            <div class="dish-foot"><span class="price">55 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h7.jpg" alt="موكا ساخنة" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>موكا ساخنة</h4>
-            <p>قهوة وشوكولاتة وحليب</p>
-            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h8.jpg" alt="فلات وايت" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>فلات وايت</h4>
-            <p>قهوة مركزة وحليب مخملي</p>
-            <div class="dish-foot"><span class="price">58 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h9.jpg" alt="نسكافيه" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>نسكافيه</h4>
-            <p>نسكافيه بالحليب</p>
-            <div class="dish-foot"><span class="price">30 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h10.jpg" alt="قهوة فرنساوي" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>قهوة فرنساوي</h4>
-            <p>قهوة بالحليب على الطريقة الفرنسية</p>
-            <div class="dish-foot"><span class="price">35 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h11.jpg" alt="شاي" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>شاي</h4>
-            <p>شاي كشري</p>
-            <div class="dish-foot"><span class="price">15 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/h12.jpg" alt="شاي بالنعناع" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>شاي بالنعناع</h4>
-            <p>شاي طازج بالنعناع البلدي</p>
-            <div class="dish-foot"><span class="price">20 <i>ج.م</i></span></div>
-          </div>
-        </article>
-      </div>
-      <div class="panel is-hidden" data-panel="cold">
-        <article class="dish">
-          <div class="dish-art"><img src="img/c1.jpg" alt="آيس كوفي" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>آيس كوفي<span class="tag">الأكثر طلبًا</span></h4>
-            <p>قهوة مثلجة بالحليب</p>
-            <div class="dish-foot"><span class="price">55 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/c2.jpg" alt="آيس لاتيه" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>آيس لاتيه</h4>
-            <p>إسبريسو وحليب مثلج</p>
-            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/c3.jpg" alt="آيس موكا" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>آيس موكا</h4>
-            <p>قهوة وشوكولاتة وثلج</p>
-            <div class="dish-foot"><span class="price">65 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/c4.jpg" alt="فرابتشينو" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>فرابتشينو</h4>
-            <p>قهوة مخفوقة بالكريمة</p>
-            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/c5.jpg" alt="آيس كراميل ماكياتو" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>آيس كراميل ماكياتو</h4>
-            <p>كراميل وقهوة وحليب مثلج</p>
-            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/c6.jpg" alt="موهيتو نعناع" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>موهيتو نعناع</h4>
-            <p>ليمون ونعناع وصودا</p>
-            <div class="dish-foot"><span class="price">55 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/c7.jpg" alt="ليمون بالنعناع" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>ليمون بالنعناع</h4>
-            <p>عصير ليمون طازج</p>
-            <div class="dish-foot"><span class="price">40 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/c8.jpg" alt="عصير برتقال فريش" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>عصير برتقال فريش</h4>
-            <p>برتقال معصور في المكان</p>
-            <div class="dish-foot"><span class="price">50 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/c9.jpg" alt="بلو بيري بارد" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>بلو بيري بارد</h4>
-            <p>مشروب بارز بطبقات ملونة</p>
-            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
-          </div>
-        </article>
-      </div>
-      <div class="panel is-hidden" data-panel="shisha">
-        <article class="dish">
-          <div class="dish-art"><img src="img/sh1.jpg" alt="شيشة تفاح" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>شيشة تفاح<span class="tag">الأكثر طلبًا</span></h4>
-            <p>معسل تفاح أصلي</p>
-            <div class="dish-foot"><span class="price">65 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/sh2.jpg" alt="شيشة عنب" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>شيشة عنب</h4>
-            <p>معسل عنب بارد</p>
-            <div class="dish-foot"><span class="price">65 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/sh3.jpg" alt="شيشة ليمون نعناع" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>شيشة ليمون نعناع</h4>
-            <p>ليمون ونعناع منعش</p>
-            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/sh4.jpg" alt="شيشة بطيخ" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>شيشة بطيخ</h4>
-            <p>معسل بطيخ حلو</p>
-            <div class="dish-foot"><span class="price">70 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/sh5.jpg" alt="شيشة كوكتيل فواكه" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>شيشة كوكتيل فواكه</h4>
-            <p>خلطة فواكه</p>
-            <div class="dish-foot"><span class="price">75 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/sh6.jpg" alt="شيشة معسل بلدي" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>شيشة معسل بلدي</h4>
-            <p>معسل بلدي تقيل</p>
-            <div class="dish-foot"><span class="price">60 <i>ج.م</i></span></div>
-          </div>
-        </article>
-        <article class="dish">
-          <div class="dish-art"><img src="img/sh7.jpg" alt="فحم إضافي" loading="lazy"></div>
-          <div class="dish-body">
-            <h4>فحم إضافي</h4>
-            <p>رأس فحم زيادة</p>
-            <div class="dish-foot"><span class="price">20 <i>ج.م</i></span></div>
-          </div>
+        <article class="soon">
+          <div class="soon-ic"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
+          <h4>شيشة</h4>
+          <p>المنيو والأسعار قريب</p>
         </article>
       </div>
     </div>
@@ -478,22 +273,9 @@
       </div>
       <div class="offers">
       <article class="offer">
-        <span class="offer-badge">طول اليوم</span>
-        <h3>عرض القهوة</h3>
-        <p>قهوتين ساخنتين من اختيارك</p>
-        <div class="offer-price"><b>85</b> <i>ج.م</i> <s>100</s></div>
-      </article>
-      <article class="offer">
-        <span class="offer-badge">طول اليوم</span>
-        <h3>عرض الثنائي</h3>
-        <p>أي مشروبين ساقعين</p>
-        <div class="offer-price"><b>110</b> <i>ج.م</i> <s>130</s></div>
-      </article>
-      <article class="offer">
-        <span class="offer-badge">من 6 م</span>
-        <h3>عرض الشيشة</h3>
-        <p>شيشة + مشروبين ساقعين</p>
-        <div class="offer-price"><b>160</b> <i>ج.م</i> <s>195</s></div>
+        <span class="offer-badge">قريب</span>
+        <h3>عروض Jackx</h3>
+        <p>عروض الكافيه بتنزل هنا أول بأول — كلمنا على واتساب واعرف عرض النهاردة.</p>
       </article>
       </div>
     </div>
@@ -511,11 +293,11 @@
         <div class="info-card">
           <div class="info-row">
             <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
-            <div><b>العنوان</b><span>شارع أبو عوف، كفر الزيات، الغربية</span></div>
+            <div><b>العنوان</b><span>شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361</span></div>
           </div>
           <div class="info-row">
             <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
-            <div><b>المواعيد</b><span>يوميًا من 10 صباحًا حتى 2 بعد منتصف الليل</span></div>
+            <div><b>المواعيد</b><span>شغالين 24 ساعة معظم الأيام<br><i style="font-style:normal;color:#7d7d86">الأربعاء 12ص–6:30ص · الخميس 6ص–12ص</i></span></div>
           </div>
           <div class="info-row">
             <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg></div>
@@ -527,7 +309,7 @@
           </div>
         </div>
         <div class="map">
-          <iframe src="https://maps.google.com/maps?q=Jackx+Cafe+Kafr+El+Zayat&z=15&output=embed" title="موقع Jackx على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe src="https://maps.google.com/maps?q=30.8254424,30.819051&z=16&output=embed" title="موقع Jackx على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </div>
@@ -567,7 +349,7 @@
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg>
           <b>اتصال</b><span>0102 339 4466</span>
         </a>
-        <a class="ccard" href="https://maps.google.com/?q=Jackx+Cafe+Kafr+El+Zayat" target="_blank" rel="noopener">
+        <a class="ccard" href="https://maps.google.com/?q=30.8254424,30.819051" target="_blank" rel="noopener">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
           <b>الموقع</b><span>افتح الخريطة</span>
         </a>
@@ -579,8 +361,8 @@
 <footer>
   <div class="wrap">
     <div class="fname lat">JACKX</div>
-    <div>شارع أبو عوف، كفر الزيات، الغربية · 0102 339 4466</div>
-    <div>يوميًا من 10 صباحًا حتى 2 بعد منتصف الليل</div>
+    <div>شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361 · 0102 339 4466</div>
+    <div>شغالين 24 ساعة معظم الأيام</div>
     <div class="sig">تصميم وتطوير <b>VIZORA Creative Media</b> — الإصدار 1.1<br>كل الحقوق محفوظة © 2026</div>
   </div>
 </footer>
