@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "latest_version": "1.1.0",
- "version_code": 8,
- "versionName": "1.1.0",
- "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.1.0.apk",
- "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.1.0.apk",
+ "latest_version": "1.1.1",
+ "version_code": 9,
+ "versionName": "1.1.1",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.1.1.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.1.1.apk",
  "bytes": 230608,
- "sha256": "a7dad721bdea81abf0db38da8cdf1c410f39ecb3f7f1d5cbb45cae2673ef446c",
- "notes": "نفس تعديلات المستر: تفعيل الموقع كل جلسة، مفيش أسعار قبل التفعيل، أسعار الفرع المتفعّل بس، خريطة ومسافة، الفروع من لوحة الإدارة، أيقونة الإشعارات، تحديث من جوه التطبيق. توقيع جديد — لازم تشيل النسخة القديمة الأول."
+ "sha256": "134aea6e543d65a48a383a4e9cdc916a6b3501c781fd1853df9690fc37c8088d",
+ "notes": "نفس تعديلات المستر + مفتاح توقيع جديد (النسخة القديمة لازم تتشال الأول). تفعيل الموقع كل فتحة، مفيش أسعار قبل التفعيل، أسعار الفرع المتفعّل بس، خريطة ومسافة، فروع من لوحة الإدارة، أيقونة إشعارات، تحديث داخلي."
 }
