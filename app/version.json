@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "latest_version": "1.2.0",
- "version_code": 10,
- "versionName": "1.2.0",
- "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.0.apk",
- "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.0.apk",
- "bytes": 242896,
- "sha256": "562ad1128ac1757b9d4f3341187a096ed1a35533e4eac35ba5c5342927cad382",
- "notes": "لوحة تحكم بثلاث أدوار: إدارة (فروع/منيو/أسعار/موظفين/طلبات/تقارير/إعدادات)، كاشير (بيع سريع + خصم + تحصيل + وردية وجرد)، ستاف (الطلبات وتحديث الحالة). البيانات محلية على الجهاز. نفس مفتاح توقيع 1.1.1."
+ "latest_version": "1.2.1",
+ "version_code": 11,
+ "versionName": "1.2.1",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.1.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.1.apk",
+ "bytes": 246992,
+ "sha256": "00bb6e773e3dc18f005597261a289608ec4f1b6e3abddc2fa02a8bd934cd0250",
+ "notes": "لوحة تحكم بثلاث أدوار (إدارة/كاشير/ستاف) + شغلنا والمنيو على الرئيسية. نفس مفتاح توقيع 1.1.1."
 }
