@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jackx — كافيه كفر الزيات | المنيو قريب</title>
+<meta name="description" content="Jackx كافيه في كفر الزيات: مشروبات ساخنة وساقعة وشيشة. المنيو والأسعار هتنزل قريب — للحجز والطلب على واتساب.">
+<meta name="theme-color" content="#0e0e10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jackx — كافيه كفر الزيات">
+<meta property="og:description" content="Jackx كافيه في كفر الزيات: مشروبات ساخنة وساقعة وشيشة. المنيو والأسعار هتنزل قريب — للحجز والطلب على واتساب.">
+<meta property="og:image" content="https://volex960.github.io/jacks-cafe/logo.svg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Jackx", "alternateName": "جاكس كافيه", "description": "كافيه في كفر الزيات — مشروبات ساخنة وساقعة وشيشة، مع حجز طرابيزات وطلبات.", "telephone": "+201023394466", "servesCuisine": ["قهوة", "مشروبات", "شيشة"], "address": {"@type": "PostalAddress", "streetAddress": "شارع أبو عوف", "addressLocality": "كفر الزيات", "addressRegion": "الغربية", "addressCountry": "EG"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "url": "https://volex960.github.io/jacks-cafe/", "hasMenu": "https://volex960.github.io/jacks-cafe/#menu"}</script>
+<style>
+  :root{
+    --bg:#0e0e10; --panel:#17171a; --panel2:#1f1f24;
+    --gold:#c9a227; --gold2:#e8c552; --text:#f2f2f4; --muted:#a4a4ad; --line:#2b2b32;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Tajawal","Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .lat{font-family:"Playfair Display",Georgia,serif}
+  a{color:inherit; text-decoration:none}
+  img,svg{display:block}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+
+  /* header */
+  .top{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,14,16,.86); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{display:flex; align-items:center; gap:14px; height:66px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800}
+  .brand .brandmark{width:38px; height:38px; border-radius:11px}
+  .brand b{font-size:17px; letter-spacing:.4px}
+  .brand span{color:var(--gold2); font-size:12px; display:block; margin-top:-6px}
+  nav.links{display:flex; gap:22px; margin-inline-start:auto; font-size:14px; color:var(--muted)}
+  nav.links a:hover{color:var(--gold2)}
+  .top-cta{
+    background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1400;
+    font-weight:700; padding:9px 18px; border-radius:999px; font-size:14px;
+  }
+  @media(max-width:760px){ nav.links{display:none} }
+
+  /* hero */
+  .hero{padding:64px 0 40px; position:relative; overflow:hidden}
+  .hero:before{
+    content:""; position:absolute; inset:-40% -10% auto -10%; height:520px;
+    background:radial-gradient(closest-side,rgba(201,162,39,.16),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-in{display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; position:relative}
+  @media(max-width:820px){ .hero-in{grid-template-columns:1fr; gap:26px; text-align:center} }
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--gold2);
+    border:1px solid rgba(201,162,39,.35); background:rgba(201,162,39,.08);
+    padding:5px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  h1{font-size:clamp(30px,5vw,50px); line-height:1.2; margin:0 0 10px; font-weight:800}
+  h1 .lat{color:var(--gold2)}
+  .hero p{color:var(--muted); font-size:17px; margin:0 0 26px; max-width:46ch}
+  @media(max-width:820px){ .hero p{margin-inline:auto} }
+  .btns{display:flex; gap:12px; flex-wrap:wrap}
+  @media(max-width:820px){ .btns{justify-content:center} }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:14px 26px; border-radius:14px;
+    font-weight:700; font-size:16px; border:1px solid transparent;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1400; box-shadow:0 10px 26px rgba(201,162,39,.22)}
+  .btn-ghost{border-color:var(--line); background:var(--panel); color:var(--text)}
+  .btn:active{transform:translateY(1px)}
+  .hero-art{display:flex; justify-content:center}
+  .hero-art img{width:min(340px,74vw); height:auto; filter:drop-shadow(0 18px 40px rgba(0,0,0,.55)); border-radius:36px}
+  .facts{display:flex; gap:26px; flex-wrap:wrap; margin-top:34px; color:var(--muted); font-size:14px}
+  .facts b{color:var(--text); font-size:16px; display:block}
+  @media(max-width:820px){ .facts{justify-content:center} }
+
+  /* sections */
+  section{padding:54px 0; border-top:1px solid var(--line)}
+  .sec-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:26px; flex-wrap:wrap}
+  h2{font-size:clamp(22px,3.4vw,30px); margin:0; font-weight:800}
+  h2 em{font-style:normal; color:var(--gold2)}
+  .sec-head p{color:var(--muted); margin:6px 0 0; font-size:15px}
+
+  /* menu */
+  .tabs{display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; margin-bottom:22px; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    white-space:nowrap; background:var(--panel); color:var(--muted); border:1px solid var(--line);
+    padding:10px 18px; border-radius:999px; font-family:inherit; font-size:14px; font-weight:500; cursor:pointer;
+  }
+  .tab.is-on{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1400; border-color:transparent; font-weight:700}
+  .panel{display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:16px}
+  .panel.is-hidden{display:none}
+  .soon-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .soon{
+    background:var(--panel); border:1px dashed rgba(201,162,39,.4); border-radius:var(--r);
+    padding:26px 20px; text-align:center;
+  }
+  .soon-ic{display:flex; justify-content:center; margin-bottom:10px}
+  .soon h4{margin:0 0 4px; font-size:17px}
+  .soon p{margin:0; color:var(--muted); font-size:13px}
+  .dish{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r);
+    display:flex; gap:14px; padding:14px; align-items:center;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .dish:hover{border-color:rgba(201,162,39,.45); transform:translateY(-2px)}
+  .dish-art{
+    width:86px; height:86px; flex:0 0 86px; border-radius:14px; overflow:hidden;
+    border:1px solid rgba(201,162,39,.22); background:#1f1f24;
+  }
+  .dish-art img{width:100%; height:100%; object-fit:cover; display:block}
+  .dish-body{min-width:0; flex:1}
+  .dish h4{margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .dish p{margin:2px 0 8px; color:var(--muted); font-size:13px; line-height:1.5}
+  .tag{
+    font-size:10px; font-weight:700; color:#1a1400; background:var(--gold2);
+    padding:2px 7px; border-radius:6px; white-space:nowrap;
+  }
+  .dish-foot{display:flex; align-items:center; justify-content:space-between}
+  .price{color:var(--gold2); font-weight:800; font-size:17px}
+  .price i{font-style:normal; font-size:11px; color:var(--muted); font-weight:500}
+
+  /* offers */
+  .offers{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px}
+  .offer{
+    position:relative; background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:var(--r); padding:24px 20px;
+  }
+  .offer-badge{
+    position:absolute; top:-11px; inset-inline-start:20px; font-size:11px; font-weight:700;
+    background:var(--gold); color:#1a1400; padding:3px 12px; border-radius:999px;
+  }
+  .offer h3{margin:6px 0 4px; font-size:19px}
+  .offer p{margin:0 0 14px; color:var(--muted); font-size:14px}
+  .offer-price{display:flex; align-items:baseline; gap:8px}
+  .offer-price b{color:var(--gold2); font-size:26px}
+  .offer-price i{font-style:normal; color:var(--muted); font-size:12px}
+  .offer-price s{color:#6f6f78; font-size:14px; margin-inline-start:auto}
+
+  /* place */
+  .place{display:grid; grid-template-columns:1fr 1.1fr; gap:22px; align-items:stretch}
+  @media(max-width:820px){ .place{grid-template-columns:1fr} }
+  .info-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:8px 22px}
+  .info-row{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); align-items:flex-start}
+  .info-row:last-child{border-bottom:0}
+  .info-ic{width:38px; height:38px; flex:0 0 38px; border-radius:11px; display:grid; place-items:center;
+    background:rgba(201,162,39,.10); border:1px solid rgba(201,162,39,.22)}
+  .info-row b{display:block; font-size:14px; margin-bottom:2px}
+  .info-row span{color:var(--muted); font-size:14px}
+  .map{border:1px solid var(--line); border-radius:var(--r); overflow:hidden; min-height:330px; background:var(--panel)}
+  .map iframe{width:100%; height:100%; min-height:330px; border:0; filter:grayscale(.25) contrast(1.05)}
+
+  /* app */
+  .app-band{
+    background:linear-gradient(150deg,rgba(201,162,39,.12),rgba(23,23,26,.9) 45%);
+    border:1px solid rgba(201,162,39,.28); border-radius:24px; padding:38px; margin:8px 0;
+    display:grid; grid-template-columns:1.2fr .8fr; gap:26px; align-items:center;
+  }
+  @media(max-width:820px){ .app-band{grid-template-columns:1fr; padding:26px; text-align:center} }
+  .app-band h2{margin-bottom:8px}
+  .app-band ul{margin:0 0 22px; padding:0; list-style:none; color:var(--muted); font-size:15px}
+  .app-band li{padding:4px 0 4px 0}
+  .app-band li:before{content:"✦"; color:var(--gold2); margin-inline-end:9px; font-size:12px}
+  .phone{
+    width:190px; margin:0 auto; border:8px solid #26262c; border-radius:34px; background:#0a0a0c;
+    aspect-ratio:9/18.5; box-shadow:0 24px 60px rgba(0,0,0,.55); display:grid; place-items:center; overflow:hidden;
+  }
+  .phone img{width:72%; height:auto; border-radius:18px}
+
+  /* contact + footer */
+  .contact{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+  .ccard{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:22px; text-align:center}
+  .ccard svg{margin:0 auto 10px}
+  .ccard b{display:block; margin-bottom:2px}
+  .ccard span{color:var(--muted); font-size:14px; direction:ltr; display:inline-block}
+  footer{border-top:1px solid var(--line); padding:34px 0 46px; text-align:center; color:#6f6f78; font-size:13px}
+  footer .fname{color:var(--text); font-weight:700; font-size:16px; margin-bottom:4px}
+  footer .sig{margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; letter-spacing:.2px}
+  footer .sig b{color:var(--gold2); font-weight:700}
+  .wa-float{
+    position:fixed; inset-inline-end:18px; bottom:18px; z-index:60; width:56px; height:56px; border-radius:50%;
+    background:#25d366; display:grid; place-items:center; box-shadow:0 10px 26px rgba(37,211,102,.35);
+  }
+  /* ===== تفعيل الموقع + الفروع ===== */
+  .gate{background:var(--panel); border:1px dashed rgba(201,162,39,.45); border-radius:var(--r); padding:30px 22px; text-align:center}
+  .gate h3{margin:0 0 8px; font-size:20px}
+  .gate p{margin:0 0 18px; color:var(--muted); font-size:14px}
+  .gate .hint{margin-top:14px; font-size:12px; color:#7d7d86}
+  .branch-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--panel); border:1px solid rgba(201,162,39,.35); border-radius:16px; padding:10px 16px; font-size:14px; margin-bottom:18px}
+  .branch-bar b{color:var(--gold2)}
+  .branch-bar .dist{color:var(--muted); font-size:12px}
+  .branch-bar button{margin-inline-start:auto; background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:5px 13px; font-family:inherit; font-size:12px; cursor:pointer}
+  .branch-bar button:hover{color:var(--gold2); border-color:rgba(201,162,39,.5)}
+  .cat-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+  .cat-card .cat-img{height:132px; background:#1f1f24; overflow:hidden}
+  .cat-card .cat-img img{width:100%; height:100%; object-fit:cover; display:block}
+  .cat-card .cat-body{padding:14px 16px}
+  .cat-card h4{margin:0 0 4px; font-size:17px}
+  .cat-card p{margin:0; color:var(--muted); font-size:13px}
+  .loc-toast{position:fixed; inset-inline:0; bottom:20px; margin:0 auto; width:fit-content; max-width:88vw; z-index:9999; background:#14141a; color:#e8cd8a; border:1px solid rgba(232,205,138,.45); padding:12px 16px; border-radius:14px; font-size:14px; box-shadow:0 10px 34px rgba(0,0,0,.55); text-align:center}
+  .loc-toast.bad{background:#2a1414; color:#f0b3b3; border-color:rgba(240,179,179,.45)}
+  .menu-note{color:var(--muted); font-size:13px; margin-top:14px}
+  .dist-line{color:var(--muted); font-size:13px; padding:10px 2px 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <img class="brandmark" src="logo.svg" alt="Jackx"><div><b class="lat">JACKX</b><span>كافيه · كفر الزيات</span></div>
+    </a>
+    <nav class="links">
+      <a href="#menu">المنيو</a>
+      <a href="#offers">العروض</a>
+      <a href="#place">مكاننا</a>
+      <a href="#app">التطبيق</a>
+    </nav>
+    <a class="top-cta" href="https://wa.me/201023394466" target="_blank" rel="noopener">احجز واتساب</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">☕ مفتوح ٢٤ ساعة</span>
+        <h1>قهوة على أصولها في <span class="lat">Jackx</span></h1>
+        <p>بن مختار، مشروبات ساقعة، وشيشة — في شارع أبو عوف بكفر الزيات. احجز طرابزيتك أو اطلب من التطبيق.</p>
+        <div class="btns">
+          <a class="btn btn-gold" href="#app">حمّل التطبيق</a>
+          <a class="btn btn-ghost" href="#menu">المنيو (قريب)</a>
+        </div>
+        <div class="facts">
+          <div><b>٢٤ ساعة</b> مفتوح طول اليوم</div>
+          <div><b>3.8★</b> تقييم جوجل (4 مراجعات)</div>
+          <div><b>0102 339 4466</b> للحجز والطلب</div>
+        </div>
+      </div>
+      <div class="hero-art"><img src="logo.svg" alt="لوجو Jackx" width="360" height="360"></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>المنيو <em>قريب</em></h2>
+          <p>المنيو والأسعار الرسمية لسه مش منزّلة. لحد ما تنزل، كلمنا على واتساب واعرف المتاح والأسعار النهاردة.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://wa.me/201023394466" target="_blank" rel="noopener">اطلب على واتساب</a>
+      </div>
+      <div id="menu-gate" class="gate">
+        <h3>فعّل موقعك عشان نعرف فرعك</h3>
+        <p>من غير ما نعرف انت فين، مش بنعرف فرعك ولا نقدر نعرض منيو وأسعار الفرع الصح. بنستخدم موقعك مرة واحدة بس لاختيار أقرب فرع، ومش بيتسجل ولا بيتشارك.</p>
+        <button class="btn btn-gold" id="gate-btn" type="button">فعّل الموقع</button>
+        <div class="hint">مفيش أي سعر بيظهر قبل التفعيل — وكل مرة تفتح الصفحة بنطلب التفعيل من جديد.</div>
+      </div>
+      <div id="menu-body" hidden>
+        <div class="branch-bar" id="branch-bar"></div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div id="panels"></div>
+        <p class="menu-note" id="menu-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="offers">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>عروض <em>الفترة</em></h2>
+          <p>عروض بتتغير — تابع التطبيق عشان تعرف الجديد أول واحد.</p>
+        </div>
+      </div>
+      <div class="offers">
+      <article class="offer">
+        <span class="offer-badge">قريب</span>
+        <h3>عروض Jackx</h3>
+        <p>عروض الكافيه بتنزل هنا أول بأول — كلمنا على واتساب واعرف عرض النهاردة.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="place">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>مكاننا <em>ومواعيدنا</em></h2>
+          <p>تعالى اقعد معانا في شارع أبو عوف، أو كلمنا ونوصلك.</p>
+        </div>
+      </div>
+      <div class="place">
+        <div class="info-card" id="place-info"></div>
+        <div class="map" id="map-slot"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="app">
+    <div class="wrap">
+      <div class="app-band">
+        <div>
+          <h2>تطبيق <span class="lat">Jackx</span></h2>
+          <ul>
+            <li>المنيو كامل بالصور والأسعار — أول ما ينزل</li>
+            <li>حجز طرابيزة في 10 ثواني</li>
+            <li>اطلب تيك أواي أو دليفري وتابع طلبك</li>
+            <li>العروض أول ما تنزل</li>
+            <li>حسابك وحجوزاتك وطلباتك في مكان واحد</li>
+          </ul>
+          <div class="btns">
+            <a class="btn btn-gold" href="app/">تحميل APK للأندرويد</a>
+            <a class="btn btn-ghost" href="https://wa.me/201023394466" target="_blank" rel="noopener">اسأل على واتساب</a>
+          </div>
+        </div>
+        <div class="phone"><img src="logo.svg" alt="Jackx" width="160" height="160"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>كلمنا <em>في أي وقت</em></h2><p>حجز، طلب، أو استفسار — إحنا على طول موجودين.</p></div></div>
+      <div class="contact">
+        <a class="ccard" href="https://wa.me/201023394466" target="_blank" rel="noopener">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <b>واتساب</b><span>0102 339 4466</span>
+        </a>
+        <a class="ccard" href="tel:+201023394466">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg>
+          <b>اتصال</b><span>0102 339 4466</span>
+        </a>
+        <a class="ccard" href="https://maps.google.com/?q=30.8254424,30.819051" target="_blank" rel="noopener">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <b>الموقع</b><span>افتح الخريطة</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fname lat">JACKX</div>
+    <div>شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361 · 0102 339 4466</div>
+    <div>مفتوح ٢٤ ساعة طول اليوم</div>
+    <div class="sig">تصميم وتطوير <b>VIZORA Creative Media</b> — الإصدار 1.2<br>كل الحقوق محفوظة © 2026</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201023394466" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#08320f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+</a>
+
+<script>
+(function(){
+  /* ===== بيانات الفروع =====
+     الأسعار لكل فرع على حدة (prices). الفرع اللي مالوش أسعار منشورة بيفضل «قريب».
+     مفيش أي رقم هنا مش منشور من الكافيه. */
+  var BRANCHES = [
+    { id:'kz', name:'فرع كفر الزيات', city:'كفر الزيات',
+      address:'شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361',
+      phone:'0102 339 4466', tel:'+201023394466', wa:'201023394466',
+      hours:'مفتوح ٢٤ ساعة',
+      lat:30.8254424, lng:30.819051,
+      cats:[
+        {k:'hot',   n:'مشروبات ساخنة', img:'img/h1.jpg'},
+        {k:'cold',  n:'مشروبات ساقعة', img:'img/c1.jpg'},
+        {k:'shisha',n:'شيشة',          img:'img/sh1.jpg'}
+      ],
+      items:[], /* مفيش أسعار منشورة من الكافيه لحد دلوقتي */
+      note:'منيو وأسعار فرع كفر الزيات لسه مش منزّلة رسميًا من الكافيه — قريب.' }
+  ];
+
+  var S = {branch:null, lat:null, lng:null, dist:null};
+
+  function el(id){ return document.getElementById(id); }
+  function toast(msg, bad){
+    var d = document.createElement('div');
+    d.className = 'loc-toast' + (bad ? ' bad' : '');
+    d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(function(){ try{ d.remove(); }catch(e){} }, 7000);
+  }
+  function haversine(a,b,c,d){
+    var R=6371000, rad=Math.PI/180;
+    var dLat=(c-a)*rad, dLon=(d-b)*rad;
+    var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2*R*Math.asin(Math.min(1,Math.sqrt(s)));
+  }
+  function fmtDist(m){ return m>=1000 ? (m/1000).toFixed(1)+' كم' : Math.round(m)+' متر'; }
+  function bearingAr(lat1,lng1,lat2,lng2){
+    var rad=Math.PI/180, dLon=(lng2-lng1)*rad;
+    var y=Math.sin(dLon)*Math.cos(lat2*rad);
+    var x=Math.cos(lat1*rad)*Math.sin(lat2*rad)-Math.sin(lat1*rad)*Math.cos(lat2*rad)*Math.cos(dLon);
+    var deg=Math.atan2(y,x)*180/Math.PI; if(deg<0) deg+=360;
+    var dirs=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+    return dirs[Math.round(deg/45)%8];
+  }
+  function nearest(lat,lng){
+    var best=null, bd=Infinity;
+    for(var i=0;i<BRANCHES.length;i++){
+      var b=BRANCHES[i];
+      var d=haversine(lat,lng,b.lat,b.lng);
+      if(d<bd){ bd=d; best=b; }
+    }
+    return best ? {b:best, d:bd} : null;
+  }
+
+  /* ===== الرسم ===== */
+  function renderMenu(){
+    var gate = el('menu-gate'), body = el('menu-body');
+    if(!S.branch){ gate.hidden=false; body.hidden=true; return; }
+    gate.hidden = true; body.hidden = false;
+
+    var bar = el('branch-bar');
+    bar.innerHTML = '';
+    var t = document.createElement('span');
+    t.innerHTML = 'فرعك: <b>' + S.branch.name + '</b>';
+    bar.appendChild(t);
+    var d = document.createElement('span');
+    d.className = 'dist';
+    d.textContent = S.dist!=null ? ('على بعد ' + fmtDist(S.dist)) : '';
+    bar.appendChild(d);
+    var again = document.createElement('button');
+    again.type='button'; again.textContent='حدّد موقعك تاني';
+    again.onclick = function(){ activate(); };
+    bar.appendChild(again);
+
+    var tabs = el('tabs'), panels = el('panels');
+    tabs.innerHTML=''; panels.innerHTML='';
+    var first = null;
+    S.branch.cats.forEach(function(c, i){
+      var b = document.createElement('button');
+      b.className='tab' + (i===0?' is-on':''); b.type='button'; b.textContent=c.n;
+      b.dataset.cat = c.k;
+      b.onclick = function(){
+        [].forEach.call(tabs.children, function(x){ x.classList.remove('is-on'); });
+        b.classList.add('is-on');
+        [].forEach.call(panels.children, function(p){ p.hidden = (p.dataset.cat !== c.k); });
+      };
+      tabs.appendChild(b);
+
+      var p = document.createElement('div');
+      var items = (S.branch.items||[]).filter(function(it){ return it.cat===c.k; });
+      p.className = items.length ? 'panel' : 'panel soon-grid'; p.dataset.cat = c.k; p.hidden = (i!==0);
+      if(items.length){
+        items.forEach(function(it){
+          var a = document.createElement('article');
+          a.className='dish';
+          var art = document.createElement('div'); art.className='dish-art';
+          if(it.img){ var im=document.createElement('img'); im.src=it.img; im.alt=it.name; im.loading='lazy'; art.appendChild(im); }
+          a.appendChild(art);
+          var bd = document.createElement('div'); bd.className='dish-body';
+          var h = document.createElement('h4'); h.textContent = it.name; bd.appendChild(h);
+          var foot = document.createElement('div'); foot.className='dish-foot';
+          var pr = document.createElement('div'); pr.className='price';
+          pr.innerHTML = it.price + ' <i>ج.م</i>';
+          foot.appendChild(pr); bd.appendChild(foot);
+          a.appendChild(bd);
+          p.appendChild(a);
+        });
+      } else {
+        var card = document.createElement('article');
+        card.className='cat-card';
+        var wrap = document.createElement('div'); wrap.className='cat-img';
+        if(c.img){ var im2=document.createElement('img'); im2.src=c.img; im2.alt=c.n; im2.loading='lazy'; wrap.appendChild(im2); }
+        card.appendChild(wrap);
+        var body2 = document.createElement('div'); body2.className='cat-body';
+        var h4=document.createElement('h4'); h4.textContent=c.n; body2.appendChild(h4);
+        var pp=document.createElement('p'); pp.textContent='المنيو والأسعار قريب'; body2.appendChild(pp);
+        card.appendChild(body2);
+        p.appendChild(card);
+      }
+      panels.appendChild(p);
+    });
+    el('menu-note').textContent = S.branch.note || '';
+  }
+
+  function renderPlace(){
+    var info = el('place-info'), slot = el('map-slot');
+    info.innerHTML=''; slot.innerHTML='';
+    if(!S.branch){
+      var box = document.createElement('div');
+      box.style.padding = '22px 18px';
+      box.innerHTML = '<b style="display:block;margin-bottom:6px">فعّل موقعك عشان نعرف فرعك</b>' +
+        '<span style="color:#a4a4ad;font-size:14px">الخريطة والمسافة بتظهر بعد تفعيل الموقع بس — بنستخدم موقعك مرة واحدة عشان نختار أقرب فرع.</span>';
+      var b2 = document.createElement('button');
+      b2.className='btn btn-gold'; b2.type='button'; b2.textContent='فعّل الموقع';
+      b2.style.marginTop='14px';
+      b2.onclick = function(){ activate(); };
+      box.appendChild(b2);
+      info.appendChild(box);
+      var invite = document.createElement('div');
+      invite.style.cssText='padding:26px;text-align:center;color:#a4a4ad;font-size:14px';
+      invite.textContent='الخريطة بتفتح بعد تفعيل الموقع.';
+      slot.appendChild(invite);
+      return;
+    }
+    var b = S.branch;
+    var rows = [
+      ['العنوان', b.address],
+      ['المواعيد', b.hours],
+      ['التليفون', '<a href="tel:'+b.tel+'">'+b.phone+'</a>'],
+      ['الحجز', 'حجز طرابيزة من التطبيق أو على واتساب']
+    ];
+    rows.forEach(function(r){
+      var row = document.createElement('div'); row.className='info-row';
+      row.innerHTML = '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';
+      info.appendChild(row);
+    });
+    var dline = document.createElement('div');
+    dline.className='dist-line';
+    dline.textContent = S.dist!=null ? ('إنت على بعد ' + fmtDist(S.dist) + ' من ' + b.name + ' — الفرع ' + bearingAr(S.lat,S.lng,b.lat,b.lng) + ' منك') : '';
+    info.appendChild(dline);
+
+    var iframe = document.createElement('iframe');
+    iframe.loading='lazy';
+    iframe.title='طريقك لفرع Jackx';
+    iframe.referrerPolicy='no-referrer-when-downgrade';
+    iframe.src = 'https://maps.google.com/maps?saddr='+S.lat+','+S.lng+'&daddr='+b.lat+','+b.lng+'&output=embed';
+    slot.appendChild(iframe);
+  }
+
+  /* ===== تفعيل الموقع: كل مسار بينتهي برد واضح ===== */
+  function activate(){
+    if(!navigator.geolocation){
+      toast('المتصفح ده مش بيدعم تحديد الموقع — افتح الصفحة من كروم أو سفاري', true);
+      return;
+    }
+    toast('بندوّر على موقعك… استنى لحد ١٠ ثواني');
+    navigator.geolocation.getCurrentPosition(onPos, onErr, {enableHighAccuracy:true, timeout:12000, maximumAge:0});
+  }
+  function onPos(p){
+    var n = nearest(p.coords.latitude, p.coords.longitude);
+    if(!n){ toast('مفيش فروع متاحة دلوقتي', true); return; }
+    S.branch = n.b; S.dist = n.d; S.lat = p.coords.latitude; S.lng = p.coords.longitude;
+    renderMenu(); renderPlace();
+    toast('تم تفعيل موقعك — ' + n.b.name);
+  }
+  function onErr(e){
+    var c = (e && e.code) || 0;
+    if(c === 1){
+      toast('إذن الموقع مرفوض. دوس على علامة القفل جنب اللينك فوق ← الموقع ← «السماح»، وبعدين اضغط «فعّل الموقع» تاني', true);
+    } else if(c === 3){
+      toast('الموقع خد وقت ومردّش. اتأكد إن خدمة الموقع (GPS) شغالة وجرّب تاني', true);
+    } else {
+      toast('مش قادرين نحدد موقعك دلوقتي — اتأكد إن خدمة الموقع شغالة وجرّب تاني', true);
+    }
+  }
+
+  function bind(){
+    var g = el('gate-btn');
+    if(g) g.onclick = function(){ activate(); };
+    renderMenu(); renderPlace();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+</body>
+</html>
