@@ -1,0 +1,11 @@
+{
+ "schema": 1,
+ "latest_version": "1.2.5",
+ "version_code": 15,
+ "versionName": "1.2.5",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.5.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.5.apk",
+ "bytes": 246992,
+ "sha256": "cffba51b20387bf7cd7bb2d42167edb1a0dc75b3c24d6d3550b593a1e2c42272",
+ "notes": "زرار الهيدر بيعرض اسم الموظف بعد الدخول ويرجّع «دخول» بعد الخروج. باقي 1.2.4 زي ما هو."
+}
