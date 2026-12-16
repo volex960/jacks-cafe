@@ -193,6 +193,26 @@
     position:fixed; inset-inline-end:18px; bottom:18px; z-index:60; width:56px; height:56px; border-radius:50%;
     background:#25d366; display:grid; place-items:center; box-shadow:0 10px 26px rgba(37,211,102,.35);
   }
+  /* ===== تفعيل الموقع + الفروع ===== */
+  .gate{background:var(--panel); border:1px dashed rgba(201,162,39,.45); border-radius:var(--r); padding:30px 22px; text-align:center}
+  .gate h3{margin:0 0 8px; font-size:20px}
+  .gate p{margin:0 0 18px; color:var(--muted); font-size:14px}
+  .gate .hint{margin-top:14px; font-size:12px; color:#7d7d86}
+  .branch-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--panel); border:1px solid rgba(201,162,39,.35); border-radius:16px; padding:10px 16px; font-size:14px; margin-bottom:18px}
+  .branch-bar b{color:var(--gold2)}
+  .branch-bar .dist{color:var(--muted); font-size:12px}
+  .branch-bar button{margin-inline-start:auto; background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:5px 13px; font-family:inherit; font-size:12px; cursor:pointer}
+  .branch-bar button:hover{color:var(--gold2); border-color:rgba(201,162,39,.5)}
+  .cat-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+  .cat-card .cat-img{height:132px; background:#1f1f24; overflow:hidden}
+  .cat-card .cat-img img{width:100%; height:100%; object-fit:cover; display:block}
+  .cat-card .cat-body{padding:14px 16px}
+  .cat-card h4{margin:0 0 4px; font-size:17px}
+  .cat-card p{margin:0; color:var(--muted); font-size:13px}
+  .loc-toast{position:fixed; inset-inline:0; bottom:20px; margin:0 auto; width:fit-content; max-width:88vw; z-index:9999; background:#14141a; color:#e8cd8a; border:1px solid rgba(232,205,138,.45); padding:12px 16px; border-radius:14px; font-size:14px; box-shadow:0 10px 34px rgba(0,0,0,.55); text-align:center}
+  .loc-toast.bad{background:#2a1414; color:#f0b3b3; border-color:rgba(240,179,179,.45)}
+  .menu-note{color:var(--muted); font-size:13px; margin-top:14px}
+  .dist-line{color:var(--muted); font-size:13px; padding:10px 2px 0}
 </style>
 </head>
 <body>
@@ -242,23 +262,17 @@
         </div>
         <a class="btn btn-ghost" href="https://wa.me/201023394466" target="_blank" rel="noopener">اطلب على واتساب</a>
       </div>
-      <div class="tabs" role="tablist"></div>
-      <div class="panel soon-grid">
-        <article class="soon">
-          <div class="soon-ic"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 6 20z"/><path d="M30 14h4a6 6 0 0 1 0 12h-4"/><path d="M12 6c0-2 3-3 3-6M20 6c0-2 3-3 3-6M28 6c0-2 3-3 3-6"/></svg></div>
-          <h4>مشروبات ساخنة</h4>
-          <p>المنيو والأسعار قريب</p>
-        </article>
-        <article class="soon">
-          <div class="soon-ic"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h22l-3 26H12z"/><path d="M11 16h18"/><path d="M18 4l-3 12M26 4l1 12"/></svg></div>
-          <h4>مشروبات ساقعة</h4>
-          <p>المنيو والأسعار قريب</p>
-        </article>
-        <article class="soon">
-          <div class="soon-ic"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 34h12l-2-8h-8z"/><path d="M20 26V12"/><path d="M20 12h6"/><path d="M26 14c4 1 6 4 6 8"/><path d="M32 22v4"/><circle cx="32" cy="29" r="2.4"/></svg></div>
-          <h4>شيشة</h4>
-          <p>المنيو والأسعار قريب</p>
-        </article>
+      <div id="menu-gate" class="gate">
+        <h3>فعّل موقعك عشان نعرف فرعك</h3>
+        <p>من غير ما نعرف انت فين، مش بنعرف فرعك ولا نقدر نعرض منيو وأسعار الفرع الصح. بنستخدم موقعك مرة واحدة بس لاختيار أقرب فرع، ومش بيتسجل ولا بيتشارك.</p>
+        <button class="btn btn-gold" id="gate-btn" type="button">فعّل الموقع</button>
+        <div class="hint">مفيش أي سعر بيظهر قبل التفعيل — وكل مرة تفتح الصفحة بنطلب التفعيل من جديد.</div>
+      </div>
+      <div id="menu-body" hidden>
+        <div class="branch-bar" id="branch-bar"></div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div id="panels"></div>
+        <p class="menu-note" id="menu-note"></p>
       </div>
     </div>
   </section>
@@ -290,27 +304,8 @@
         </div>
       </div>
       <div class="place">
-        <div class="info-card">
-          <div class="info-row">
-            <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
-            <div><b>العنوان</b><span>شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361</span></div>
-          </div>
-          <div class="info-row">
-            <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
-            <div><b>المواعيد</b><span>شغالين 24 ساعة معظم الأيام<br><i style="font-style:normal;color:#7d7d86">الأربعاء 12ص–6:30ص · الخميس 6ص–12ص</i></span></div>
-          </div>
-          <div class="info-row">
-            <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg></div>
-            <div><b>التليفون</b><span><a href="tel:+201023394466">0102 339 4466</a></span></div>
-          </div>
-          <div class="info-row">
-            <div class="info-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18"/></svg></div>
-            <div><b>الحجز</b><span>حجز طرابيزة من التطبيق أو على واتساب</span></div>
-          </div>
-        </div>
-        <div class="map">
-          <iframe src="https://maps.google.com/maps?q=30.8254424,30.819051&z=16&output=embed" title="موقع Jackx على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+        <div class="info-card" id="place-info"></div>
+        <div class="map" id="map-slot"></div>
       </div>
     </div>
   </section>
@@ -363,7 +358,7 @@
     <div class="fname lat">JACKX</div>
     <div>شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361 · 0102 339 4466</div>
     <div>شغالين 24 ساعة معظم الأيام</div>
-    <div class="sig">تصميم وتطوير <b>VIZORA Creative Media</b> — الإصدار 1.1<br>كل الحقوق محفوظة © 2026</div>
+    <div class="sig">تصميم وتطوير <b>VIZORA Creative Media</b> — الإصدار 1.2<br>كل الحقوق محفوظة © 2026</div>
   </div>
 </footer>
 
@@ -372,17 +367,210 @@
 </a>
 
 <script>
-  (function(){
-    var tabs = document.querySelectorAll('.tab');
-    var panels = document.querySelectorAll('.panel');
-    tabs.forEach(function(t){
-      t.addEventListener('click', function(){
-        tabs.forEach(function(x){ x.classList.remove('is-on'); });
-        t.classList.add('is-on');
-        panels.forEach(function(p){ p.classList.toggle('is-hidden', p.dataset.panel !== t.dataset.cat); });
-      });
+(function(){
+  /* ===== بيانات الفروع =====
+     الأسعار لكل فرع على حدة (prices). الفرع اللي مالوش أسعار منشورة بيفضل «قريب».
+     مفيش أي رقم هنا مش منشور من الكافيه. */
+  var BRANCHES = [
+    { id:'kz', name:'فرع كفر الزيات', city:'كفر الزيات',
+      address:'شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361',
+      phone:'0102 339 4466', tel:'+201023394466', wa:'201023394466',
+      hours:'شغالين 24 ساعة معظم الأيام',
+      lat:30.8254424, lng:30.819051,
+      cats:[
+        {k:'hot',   n:'مشروبات ساخنة', img:'img/h1.jpg'},
+        {k:'cold',  n:'مشروبات ساقعة', img:'img/c1.jpg'},
+        {k:'shisha',n:'شيشة',          img:'img/sh1.jpg'}
+      ],
+      items:[], /* مفيش أسعار منشورة من الكافيه لحد دلوقتي */
+      note:'منيو وأسعار فرع كفر الزيات لسه مش منزّلة رسميًا من الكافيه — قريب.' }
+  ];
+
+  var S = {branch:null, lat:null, lng:null, dist:null};
+
+  function el(id){ return document.getElementById(id); }
+  function toast(msg, bad){
+    var d = document.createElement('div');
+    d.className = 'loc-toast' + (bad ? ' bad' : '');
+    d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(function(){ try{ d.remove(); }catch(e){} }, 7000);
+  }
+  function haversine(a,b,c,d){
+    var R=6371000, rad=Math.PI/180;
+    var dLat=(c-a)*rad, dLon=(d-b)*rad;
+    var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2*R*Math.asin(Math.min(1,Math.sqrt(s)));
+  }
+  function fmtDist(m){ return m>=1000 ? (m/1000).toFixed(1)+' كم' : Math.round(m)+' متر'; }
+  function bearingAr(lat1,lng1,lat2,lng2){
+    var rad=Math.PI/180, dLon=(lng2-lng1)*rad;
+    var y=Math.sin(dLon)*Math.cos(lat2*rad);
+    var x=Math.cos(lat1*rad)*Math.sin(lat2*rad)-Math.sin(lat1*rad)*Math.cos(lat2*rad)*Math.cos(dLon);
+    var deg=Math.atan2(y,x)*180/Math.PI; if(deg<0) deg+=360;
+    var dirs=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+    return dirs[Math.round(deg/45)%8];
+  }
+  function nearest(lat,lng){
+    var best=null, bd=Infinity;
+    for(var i=0;i<BRANCHES.length;i++){
+      var b=BRANCHES[i];
+      var d=haversine(lat,lng,b.lat,b.lng);
+      if(d<bd){ bd=d; best=b; }
+    }
+    return best ? {b:best, d:bd} : null;
+  }
+
+  /* ===== الرسم ===== */
+  function renderMenu(){
+    var gate = el('menu-gate'), body = el('menu-body');
+    if(!S.branch){ gate.hidden=false; body.hidden=true; return; }
+    gate.hidden = true; body.hidden = false;
+
+    var bar = el('branch-bar');
+    bar.innerHTML = '';
+    var t = document.createElement('span');
+    t.innerHTML = 'فرعك: <b>' + S.branch.name + '</b>';
+    bar.appendChild(t);
+    var d = document.createElement('span');
+    d.className = 'dist';
+    d.textContent = S.dist!=null ? ('على بعد ' + fmtDist(S.dist)) : '';
+    bar.appendChild(d);
+    var again = document.createElement('button');
+    again.type='button'; again.textContent='حدّد موقعك تاني';
+    again.onclick = function(){ activate(); };
+    bar.appendChild(again);
+
+    var tabs = el('tabs'), panels = el('panels');
+    tabs.innerHTML=''; panels.innerHTML='';
+    var first = null;
+    S.branch.cats.forEach(function(c, i){
+      var b = document.createElement('button');
+      b.className='tab' + (i===0?' is-on':''); b.type='button'; b.textContent=c.n;
+      b.dataset.cat = c.k;
+      b.onclick = function(){
+        [].forEach.call(tabs.children, function(x){ x.classList.remove('is-on'); });
+        b.classList.add('is-on');
+        [].forEach.call(panels.children, function(p){ p.hidden = (p.dataset.cat !== c.k); });
+      };
+      tabs.appendChild(b);
+
+      var p = document.createElement('div');
+      p.className = 'panel'; p.dataset.cat = c.k; p.hidden = (i!==0);
+      var items = (S.branch.items||[]).filter(function(it){ return it.cat===c.k; });
+      if(items.length){
+        items.forEach(function(it){
+          var a = document.createElement('article');
+          a.className='dish';
+          var art = document.createElement('div'); art.className='dish-art';
+          if(it.img){ var im=document.createElement('img'); im.src=it.img; im.alt=it.name; im.loading='lazy'; art.appendChild(im); }
+          a.appendChild(art);
+          var bd = document.createElement('div'); bd.className='dish-body';
+          var h = document.createElement('h4'); h.textContent = it.name; bd.appendChild(h);
+          var foot = document.createElement('div'); foot.className='dish-foot';
+          var pr = document.createElement('div'); pr.className='price';
+          pr.innerHTML = it.price + ' <i>ج.م</i>';
+          foot.appendChild(pr); bd.appendChild(foot);
+          a.appendChild(bd);
+          p.appendChild(a);
+        });
+      } else {
+        var card = document.createElement('article');
+        card.className='cat-card';
+        var wrap = document.createElement('div'); wrap.className='cat-img';
+        if(c.img){ var im2=document.createElement('img'); im2.src=c.img; im2.alt=c.n; im2.loading='lazy'; wrap.appendChild(im2); }
+        card.appendChild(wrap);
+        var body2 = document.createElement('div'); body2.className='cat-body';
+        var h4=document.createElement('h4'); h4.textContent=c.n; body2.appendChild(h4);
+        var pp=document.createElement('p'); pp.textContent='المنيو والأسعار قريب'; body2.appendChild(pp);
+        card.appendChild(body2);
+        p.appendChild(card);
+      }
+      panels.appendChild(p);
     });
-  })();
+    el('menu-note').textContent = S.branch.note || '';
+  }
+
+  function renderPlace(){
+    var info = el('place-info'), slot = el('map-slot');
+    info.innerHTML=''; slot.innerHTML='';
+    if(!S.branch){
+      var box = document.createElement('div');
+      box.style.padding = '22px 18px';
+      box.innerHTML = '<b style="display:block;margin-bottom:6px">فعّل موقعك عشان نعرف فرعك</b>' +
+        '<span style="color:#a4a4ad;font-size:14px">الخريطة والمسافة بتظهر بعد تفعيل الموقع بس — بنستخدم موقعك مرة واحدة عشان نختار أقرب فرع.</span>';
+      var b2 = document.createElement('button');
+      b2.className='btn btn-gold'; b2.type='button'; b2.textContent='فعّل الموقع';
+      b2.style.marginTop='14px';
+      b2.onclick = function(){ activate(); };
+      box.appendChild(b2);
+      info.appendChild(box);
+      var invite = document.createElement('div');
+      invite.style.cssText='padding:26px;text-align:center;color:#a4a4ad;font-size:14px';
+      invite.textContent='الخريطة بتفتح بعد تفعيل الموقع.';
+      slot.appendChild(invite);
+      return;
+    }
+    var b = S.branch;
+    var rows = [
+      ['العنوان', b.address],
+      ['المواعيد', b.hours],
+      ['التليفون', '<a href="tel:'+b.tel+'">'+b.phone+'</a>'],
+      ['الحجز', 'حجز طرابيزة من التطبيق أو على واتساب']
+    ];
+    rows.forEach(function(r){
+      var row = document.createElement('div'); row.className='info-row';
+      row.innerHTML = '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';
+      info.appendChild(row);
+    });
+    var dline = document.createElement('div');
+    dline.className='dist-line';
+    dline.textContent = S.dist!=null ? ('إنت على بعد ' + fmtDist(S.dist) + ' من ' + b.name + ' — الفرع ' + bearingAr(S.lat,S.lng,b.lat,b.lng) + ' منك') : '';
+    info.appendChild(dline);
+
+    var iframe = document.createElement('iframe');
+    iframe.loading='lazy';
+    iframe.title='طريقك لفرع Jackx';
+    iframe.referrerPolicy='no-referrer-when-downgrade';
+    iframe.src = 'https://maps.google.com/maps?saddr='+S.lat+','+S.lng+'&daddr='+b.lat+','+b.lng+'&output=embed';
+    slot.appendChild(iframe);
+  }
+
+  /* ===== تفعيل الموقع: كل مسار بينتهي برد واضح ===== */
+  function activate(){
+    if(!navigator.geolocation){
+      toast('المتصفح ده مش بيدعم تحديد الموقع — افتح الصفحة من كروم أو سفاري', true);
+      return;
+    }
+    toast('بندوّر على موقعك… استنى لحد ١٠ ثواني');
+    navigator.geolocation.getCurrentPosition(onPos, onErr, {enableHighAccuracy:true, timeout:12000, maximumAge:0});
+  }
+  function onPos(p){
+    var n = nearest(p.coords.latitude, p.coords.longitude);
+    if(!n){ toast('مفيش فروع متاحة دلوقتي', true); return; }
+    S.branch = n.b; S.dist = n.d; S.lat = p.coords.latitude; S.lng = p.coords.longitude;
+    renderMenu(); renderPlace();
+    toast('تم تفعيل موقعك — ' + n.b.name);
+  }
+  function onErr(e){
+    var c = (e && e.code) || 0;
+    if(c === 1){
+      toast('إذن الموقع مرفوض. دوس على علامة القفل جنب اللينك فوق ← الموقع ← «السماح»، وبعدين اضغط «فعّل الموقع» تاني', true);
+    } else if(c === 3){
+      toast('الموقع خد وقت ومردّش. اتأكد إن خدمة الموقع (GPS) شغالة وجرّب تاني', true);
+    } else {
+      toast('مش قادرين نحدد موقعك دلوقتي — اتأكد إن خدمة الموقع شغالة وجرّب تاني', true);
+    }
+  }
+
+  function bind(){
+    var g = el('gate-btn');
+    if(g) g.onclick = function(){ activate(); };
+    renderMenu(); renderPlace();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
 </script>
 </body>
 </html>
