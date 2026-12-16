@@ -1,0 +1,11 @@
+{
+ "schema": 1,
+ "latest_version": "1.2.2",
+ "version_code": 12,
+ "versionName": "1.2.2",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.2.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.2.apk",
+ "bytes": 246992,
+ "sha256": "9408ee89506a71545d393eb1fc34ac95805558ef88b294dfaf46defbe384f258",
+ "notes": "تفعيل الموقع: مسار بديل «اختار فرعك من القائمة»، رسائل سبب حقيقية (إذن/GPS/مهلة) وزرار إعدادات الصلاحية، مهلة 25 ثانية، قراءة آخر موقع معروف من كل المصادر. نفس مفتاح 1.1.1."
+}
