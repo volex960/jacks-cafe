@@ -1,0 +1,11 @@
+{
+ "schema": 1,
+ "latest_version": "1.2.3",
+ "version_code": 13,
+ "versionName": "1.2.3",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.3.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.2.3.apk",
+ "bytes": 246992,
+ "sha256": "e2cadc1af7152172ed70110798e070b5d3def4ec86f87ec13f3190844d99f9cd",
+ "notes": "مفيش PIN افتراضي: أول دخول كل موظف بيعمل PIN بتاعه. باقي 1.2.2 زي ما هو (اختيار الفرع يدويًا + رسائل سبب حقيقية)."
+}
