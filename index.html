@@ -456,8 +456,8 @@
       tabs.appendChild(b);
 
       var p = document.createElement('div');
-      p.className = 'panel'; p.dataset.cat = c.k; p.hidden = (i!==0);
       var items = (S.branch.items||[]).filter(function(it){ return it.cat===c.k; });
+      p.className = items.length ? 'panel' : 'panel soon-grid'; p.dataset.cat = c.k; p.hidden = (i!==0);
       if(items.length){
         items.forEach(function(it){
           var a = document.createElement('article');
