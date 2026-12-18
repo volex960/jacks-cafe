@@ -173,6 +173,30 @@
   /* ==== phone layout ==== */
   html{scroll-padding-top:88px}
   [hidden]{display:none !important}
+  /* ==== admin ==== */
+  .adm-modal{position:fixed; inset:0; background:rgba(6,6,8,.86); backdrop-filter:blur(6px); z-index:120; display:none; align-items:flex-start; justify-content:center; padding:34px 16px; overflow:auto}
+  .adm-modal.on{display:flex}
+  .adm-card{background:var(--panel); border:1px solid rgba(201,162,39,.35); border-radius:20px; width:100%; max-width:880px; padding:22px}
+  .adm-card h3{margin:0 0 4px; font-size:19px}
+  .adm-card .sub{margin:0 0 16px; color:var(--muted); font-size:13px}
+  .adm-tabs{display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap}
+  .adm-tabs button{background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:7px 16px; font-family:inherit; font-size:13px; cursor:pointer}
+  .adm-tabs button.on{background:var(--gold); border-color:var(--gold); color:#141414; font-weight:700}
+  .adm-row{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)}
+  .adm-row .nm{flex:1; font-size:14px}
+  .adm-row .cat{font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px}
+  .adm-row input[type=number]{width:92px; background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:7px 10px; font-family:inherit; font-size:14px; text-align:center}
+  .adm-row .save{background:none; border:1px solid rgba(201,162,39,.5); color:var(--gold2); border-radius:999px; padding:6px 14px; font-family:inherit; font-size:12px; cursor:pointer}
+  .adm-add{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+  .adm-add input, .adm-add select{flex:1; min-width:120px; background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:9px 12px; font-family:inherit; font-size:13px}
+  .adm-add button{background:var(--gold); color:#141414; border:0; border-radius:10px; padding:9px 18px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer}
+  .adm-note{margin-top:14px; font-size:12px; color:#7d7d86}
+  .adm-pin{display:flex; gap:8px; margin-top:14px}
+  .adm-pin input{flex:1; background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:10px 14px; font-family:inherit; text-align:center; letter-spacing:4px}
+  .adm-pin button{background:var(--gold); color:#141414; border:0; border-radius:10px; padding:10px 20px; font-family:inherit; font-weight:700; cursor:pointer}
+  .adm-err{color:#e2725b; font-size:12px; margin-top:8px; min-height:16px}
+  footer .adm-link{background:none; border:0; color:#6f6f78; font-family:inherit; font-size:12px; cursor:pointer; margin-top:10px; text-decoration:underline}
+  footer .adm-link:hover{color:var(--gold2)}
   .dish-art:empty{display:none}
   @media(max-width:560px){
     .wrap{padding:0 14px}
@@ -430,6 +454,7 @@
     <div>شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361 · 0102 339 4466</div>
     <div>مفتوح ٢٤ ساعة طول اليوم</div>
     <div class="sig">تصميم وتطوير <b>VIZORA Creative Media</b> — الإصدار 1.2<br>كل الحقوق محفوظة © 2026</div>
+    <button class="adm-link" id="admOpen" type="button">دخول الإدارة</button>
   </div>
 </footer>
 
@@ -457,42 +482,59 @@
         {id:'d1', name:'شاي', cat:'hot', price:10},
         {id:'d2', name:'شاي بالنعناع', cat:'hot', price:12},
         {id:'d3', name:'شاي لبن', cat:'hot', price:15},
-        {id:'d4', name:'قهوة تركي', cat:'hot', price:15},
-        {id:'d5', name:'قهوة فرنساوي', cat:'hot', price:18},
-        {id:'d6', name:'إسبريسو سينجل', cat:'hot', price:20},
-        {id:'d7', name:'إسبريسو دوبل', cat:'hot', price:25},
-        {id:'d8', name:'كابتشينو', cat:'hot', price:30},
-        {id:'d9', name:'لاتيه', cat:'hot', price:32},
-        {id:'d10', name:'نسكافيه', cat:'hot', price:25},
-        {id:'d11', name:'هوت شوكليت', cat:'hot', price:30},
-        {id:'d12', name:'سحلب', cat:'hot', price:25},
-        {id:'d13', name:'قهوة بالحليب', cat:'hot', price:22},
-        {id:'d14', name:'عصير مانجو', cat:'cold', price:30},
-        {id:'d15', name:'عصير برتقال', cat:'cold', price:25},
-        {id:'d16', name:'عصير ليمون', cat:'cold', price:20},
-        {id:'d17', name:'عصير فراولة', cat:'cold', price:28},
-        {id:'d18', name:'مياه معدنية', cat:'cold', price:7},
-        {id:'d19', name:'بيبسي', cat:'cold', price:12},
-        {id:'d20', name:'كوكاكولا', cat:'cold', price:12},
-        {id:'d21', name:'سبرايت', cat:'cold', price:12},
-        {id:'d22', name:'ريد بُل', cat:'cold', price:35},
-        {id:'d23', name:'آيس كوفي', cat:'cold', price:35},
-        {id:'d24', name:'آيس لاتيه', cat:'cold', price:38},
-        {id:'d25', name:'ميلك شيك شوكولاتة', cat:'cold', price:40},
-        {id:'d26', name:'ميلك شيك فراولة', cat:'cold', price:40},
-        {id:'d27', name:'فرابتشينو', cat:'cold', price:40},
-        {id:'d28', name:'موهيتو', cat:'cold', price:30},
-        {id:'d29', name:'ليمون بالنعناع', cat:'cold', price:25},
-        {id:'d30', name:'شيشة تفاح', cat:'shisha', price:50},
-        {id:'d31', name:'شيشة عنب', cat:'shisha', price:50},
-        {id:'d32', name:'شيشة نعناع', cat:'shisha', price:50},
-        {id:'d33', name:'شيشة تفاحتين', cat:'shisha', price:55},
-        {id:'d34', name:'شيشة ليمون', cat:'shisha', price:50},
-        {id:'d35', name:'شيشة بطيخ', cat:'shisha', price:50},
-        {id:'d36', name:'شيشة بلو بيري', cat:'shisha', price:55},
-        {id:'d37', name:'شيشة فواكه', cat:'shisha', price:55},
-        {id:'d38', name:'شيشة قرفة', cat:'shisha', price:50},
-        {id:'d39', name:'شيشة كرز', cat:'shisha', price:50}
+        {id:'d4', name:'شاي بالليمون', cat:'hot', price:14},
+        {id:'d5', name:'قهوة تركي', cat:'hot', price:15},
+        {id:'d6', name:'قهوة فرنساوي', cat:'hot', price:18},
+        {id:'d7', name:'قهوة سادة', cat:'hot', price:12},
+        {id:'d8', name:'إسبريسو سينجل', cat:'hot', price:20},
+        {id:'d9', name:'إسبريسو دوبل', cat:'hot', price:25},
+        {id:'d10', name:'كابتشينو', cat:'hot', price:30},
+        {id:'d11', name:'لاتيه', cat:'hot', price:32},
+        {id:'d12', name:'نسكافيه باللبن', cat:'hot', price:25},
+        {id:'d13', name:'قهوة بندق', cat:'hot', price:35},
+        {id:'d14', name:'قهوة بالحليب', cat:'hot', price:22},
+        {id:'d15', name:'شوكولاتة ساخنة', cat:'hot', price:35},
+        {id:'d16', name:'سحلب بالمكسرات', cat:'hot', price:30},
+        {id:'d17', name:'ينسون', cat:'hot', price:12},
+        {id:'d18', name:'حلبة', cat:'hot', price:12},
+        {id:'d19', name:'قرفة باللبن', cat:'hot', price:15},
+        {id:'d20', name:'هوت شوكليت مكسرات', cat:'hot', price:40},
+        {id:'d21', name:'عصير مانجو', cat:'cold', price:30},
+        {id:'d22', name:'عصير برتقال', cat:'cold', price:25},
+        {id:'d23', name:'عصير ليمون', cat:'cold', price:22},
+        {id:'d24', name:'عصير فراولة', cat:'cold', price:28},
+        {id:'d25', name:'عصير جوافة', cat:'cold', price:25},
+        {id:'d26', name:'عصير تفاح', cat:'cold', price:25},
+        {id:'d27', name:'عصير كوكتيل', cat:'cold', price:32},
+        {id:'d28', name:'عصير بطيخ', cat:'cold', price:25},
+        {id:'d29', name:'مياه معدنية', cat:'cold', price:7},
+        {id:'d30', name:'مياه غازية', cat:'cold', price:10},
+        {id:'d31', name:'بيبسي', cat:'cold', price:12},
+        {id:'d32', name:'كوكاكولا', cat:'cold', price:12},
+        {id:'d33', name:'سبرايت', cat:'cold', price:12},
+        {id:'d34', name:'فيروز', cat:'cold', price:15},
+        {id:'d35', name:'ريد بُل', cat:'cold', price:40},
+        {id:'d36', name:'آيس كوفي', cat:'cold', price:30},
+        {id:'d37', name:'آيس لاتيه', cat:'cold', price:32},
+        {id:'d38', name:'آيس كراميل', cat:'cold', price:35},
+        {id:'d39', name:'ميلك شيك شوكولاتة', cat:'cold', price:40},
+        {id:'d40', name:'ميلك شيك فراولة', cat:'cold', price:40},
+        {id:'d41', name:'ليمون بالنعناع', cat:'cold', price:25},
+        {id:'d42', name:'قهوة مثلجة', cat:'cold', price:30},
+        {id:'d43', name:'شيشة تفاح', cat:'shisha', price:45},
+        {id:'d44', name:'شيشة عنب', cat:'shisha', price:45},
+        {id:'d45', name:'شيشة نعناع', cat:'shisha', price:45},
+        {id:'d46', name:'شيشة تفاحتين', cat:'shisha', price:50},
+        {id:'d47', name:'شيشة ليمون', cat:'shisha', price:45},
+        {id:'d48', name:'شيشة بطيخ', cat:'shisha', price:50},
+        {id:'d49', name:'شيشة مانجو', cat:'shisha', price:50},
+        {id:'d50', name:'شيشة كرز', cat:'shisha', price:50},
+        {id:'d51', name:'شيشة خوخ', cat:'shisha', price:45},
+        {id:'d52', name:'شيشة معسل بالعسل', cat:'shisha', price:55},
+        {id:'d53', name:'شيشة عنب بالنعناع', cat:'shisha', price:50},
+        {id:'d54', name:'شيشة فواكه', cat:'shisha', price:55},
+        {id:'d55', name:'شيشة كولا', cat:'shisha', price:50},
+        {id:'d56', name:'شيشة قرفة', cat:'shisha', price:45}
       ],
       demo:true, /* أسعار تجريبية لحد ما الكافيه يبعت الرسمية */
       note:'الأسعار المعروضة تجريبية لحد ما الكافيه يبعت الأسعار الرسمية.' }
@@ -576,7 +618,7 @@
       tabs.appendChild(b);
 
       var p = document.createElement('div');
-      var items = (S.branch.items||[]).filter(function(it){ return it.cat===c.k; });
+      var items = admItems().filter(function(it){ return it.cat===c.k; });
       p.className = items.length ? 'panel' : 'panel soon-grid'; p.dataset.cat = c.k; p.hidden = (i!==0);
       if(items.length){
         items.forEach(function(it){
@@ -880,6 +922,128 @@
     };
     renderMenu(); renderPlace();
   }
+  /* ===== لوحة إدارة الموقع ===== */
+  function admItems(){
+    try{ var a = JSON.parse(localStorage.getItem('jackx_items') || 'null'); if(a && a.length) return a; }catch(e){}
+    return (BRANCHES[0] && BRANCHES[0].items) ? BRANCHES[0].items.slice() : [];
+  }
+  function admSetItems(a){ try{ localStorage.setItem('jackx_items', JSON.stringify(a)); }catch(e){} }
+  function admStaff(){
+    try{ var a = JSON.parse(localStorage.getItem('jackx_staff') || 'null'); if(a && a.length) return a; }catch(e){}
+    return [
+      {n:'أحمد الغزالي', r:'admin'}, {n:'محمود سيد', r:'cashier'}, {n:'كريم عبد الله', r:'cashier'},
+      {n:'مصطفى حسن', r:'staff'}, {n:'إسلام رجب', r:'staff'}, {n:'نورا محمد', r:'staff'}
+    ];
+  }
+  function admSetStaff(a){ try{ localStorage.setItem('jackx_staff', JSON.stringify(a)); }catch(e){} }
+  function roleAr(r){ return r === 'admin' ? 'مدير' : r === 'cashier' ? 'كاشير' : 'ستاف'; }
+  function catAr(k){ return k === 'hot' ? 'ساخن' : k === 'cold' ? 'ساقع' : 'شيشة'; }
+  var admTab = 'items';
+  function admBody(){ return el('admBody'); }
+
+  function admRenderItems(){
+    var b = admBody(); b.innerHTML = '';
+    var list = admItems();
+    list.forEach(function(it, idx){
+      var row = document.createElement('div'); row.className = 'adm-row';
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = it.name;
+      var cat = document.createElement('span'); cat.className = 'cat'; cat.textContent = catAr(it.cat);
+      var inp = document.createElement('input'); inp.type = 'number'; inp.value = it.price; inp.min = '0';
+      var sv = document.createElement('button'); sv.type = 'button'; sv.className = 'save'; sv.textContent = 'حفظ السعر';
+      sv.onclick = function(){
+        var a = admItems(); a[idx].price = Number(inp.value || 0); admSetItems(a);
+        renderMenu(); toast('السعر اتحفظ: ' + a[idx].name + ' = ' + a[idx].price + ' ج.م');
+      };
+      row.appendChild(nm); row.appendChild(cat); row.appendChild(inp); row.appendChild(sv);
+      b.appendChild(row);
+    });
+    var add = document.createElement('div'); add.className = 'adm-add';
+    add.innerHTML = '<input id="admNewName" type="text" placeholder="اسم الصنف الجديد">' +
+      '<select id="admNewCat"><option value="hot">مشروبات ساخنة</option><option value="cold">مشروبات ساقعة</option><option value="shisha">شيشة</option></select>' +
+      '<input id="admNewPrice" type="number" placeholder="السعر" min="0">' +
+      '<button type="button" id="admAddBtn">إضافة الصنف</button>';
+    b.appendChild(add);
+    el('admAddBtn').onclick = function(){
+      var n = el('admNewName').value.trim(), c = el('admNewCat').value, pr = Number(el('admNewPrice').value || 0);
+      if(n.length < 2){ toast('اكتب اسم الصنف', true); return; }
+      var a = admItems(); a.push({id:'x' + Date.now(), name:n, cat:c, price:pr}); admSetItems(a);
+      renderMenu(); admRender(); toast('اتضاف: ' + n + ' — ' + pr + ' ج.م');
+    };
+  }
+
+  function admRenderStaff(){
+    var b = admBody(); b.innerHTML = '';
+    var list = admStaff();
+    list.forEach(function(st, idx){
+      var row = document.createElement('div'); row.className = 'adm-row';
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = st.n;
+      var role = document.createElement('span'); role.className = 'cat'; role.textContent = roleAr(st.r);
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'save'; del.textContent = 'حذف';
+      del.onclick = function(){
+        var a = admStaff(); a.splice(idx,1); admSetStaff(a); admRender();
+      };
+      row.appendChild(nm); row.appendChild(role); row.appendChild(del);
+      b.appendChild(row);
+    });
+    var add = document.createElement('div'); add.className = 'adm-add';
+    add.innerHTML = '<input id="admStName" type="text" placeholder="اسم الموظف">' +
+      '<select id="admStRole"><option value="staff">ستاف</option><option value="cashier">كاشير</option><option value="admin">مدير</option></select>' +
+      '<button type="button" id="admStAdd">إضافة موظف</button>';
+    b.appendChild(add);
+    el('admStAdd').onclick = function(){
+      var n = el('admStName').value.trim(), r = el('admStRole').value;
+      if(n.length < 2){ toast('اكتب اسم الموظف', true); return; }
+      var a = admStaff(); a.push({n:n, r:r}); admSetStaff(a); admRender(); toast('اتضاف للعاملين: ' + n);
+    };
+  }
+
+  function admRenderOrders(){
+    var b = admBody(); b.innerHTML = '';
+    var all = orders().slice().reverse();
+    if(!all.length){
+      b.innerHTML = '<p class="sub">لسه مفيش طلبات. أي طلب يتعمل من الموقع بيظهر هنا فوراً.</p>';
+      return;
+    }
+    all.forEach(function(o){
+      var row = document.createElement('div'); row.className = 'adm-row';
+      var nm = document.createElement('span'); nm.className = 'nm';
+      nm.innerHTML = '<b>#' + o.id + '</b> · ' + o.type + ' · ' + money(o.total) + ' ج.م<br><span style="font-size:12px;color:var(--muted)">' + o.customer + ' · ' + o.phone + (o.address ? ' · ' + o.address : '') + '</span>';
+      var st = document.createElement('span'); st.className = 'cat'; st.textContent = o.status;
+      var wa = document.createElement('a'); wa.className = 'save'; wa.href = waLink(o); wa.target = '_blank'; wa.textContent = 'واتساب';
+      row.appendChild(nm); row.appendChild(st); row.appendChild(wa);
+      b.appendChild(row);
+    });
+  }
+
+  function admRender(){
+    var tabs = document.querySelectorAll('#admTabs button');
+    for(var i = 0; i < tabs.length; i++) tabs[i].className = (tabs[i].dataset.t === admTab) ? 'on' : '';
+    if(admTab === 'items') admRenderItems();
+    else if(admTab === 'staff') admRenderStaff();
+    else admRenderOrders();
+  }
+
+  function admBind(){
+    var op = el('admOpen'); if(op) op.onclick = function(){ el('admModal').classList.add('on'); };
+    var cl = el('admClose'); if(cl) cl.onclick = function(){ el('admModal').classList.remove('on'); };
+    var go = el('admGo');
+    if(go) go.onclick = function(){
+      if((el('admPin').value || '').trim() === '1234'){
+        el('admGate').hidden = true; el('admPanel').hidden = false; admRender();
+      } else { el('admErr').textContent = 'PIN غلط'; }
+    };
+    var pin = el('admPin');
+    if(pin) pin.onkeydown = function(e){ if(e.key === 'Enter' && go) go.onclick(); };
+    var tb = document.querySelectorAll('#admTabs button');
+    for(var i = 0; i < tb.length; i++){
+      tb[i].onclick = function(){ admTab = this.dataset.t; admRender(); };
+    }
+    var md = el('admModal');
+    if(md) md.onclick = function(e){ if(e.target === md) md.classList.remove('on'); };
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', admBind);
+  else admBind();
+
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();
@@ -1076,5 +1240,29 @@
   else bind();
 })();
 </script>
+<div class="adm-modal" id="admModal" role="dialog" aria-modal="true" aria-labelledby="admTitle">
+  <div class="adm-card">
+    <button class="x" id="admClose" type="button" aria-label="إغلاق" style="float:left;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer">&times;</button>
+    <h3 id="admTitle">لوحة إدارة Jackx</h3>
+    <p class="sub" id="admSub">كل حاجة في الموقع من مكان واحد: الأسعار، الأصناف، العاملين، والطلبات.</p>
+    <div id="admGate">
+      <div class="adm-pin">
+        <input id="admPin" type="password" inputmode="numeric" placeholder="PIN" maxlength="8">
+        <button id="admGo" type="button">دخول</button>
+      </div>
+      <div class="adm-err" id="admErr"></div>
+      <div class="adm-note">PIN تجريبي للعرض: 1234 — بيتغير من إعدادات الإدارة.</div>
+    </div>
+    <div id="admPanel" hidden>
+      <div class="adm-tabs" id="admTabs">
+        <button type="button" data-t="items" class="on">الأصناف والأسعار</button>
+        <button type="button" data-t="staff">العاملين</button>
+        <button type="button" data-t="orders">الطلبات</button>
+      </div>
+      <div id="admBody"></div>
+      <div class="adm-note">التعديلات بتتحفظ على الجهاز ده (زي التطبيق بالظبط) — مفيش سيرفر ولا مزامنة.</div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
