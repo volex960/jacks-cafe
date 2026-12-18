@@ -308,7 +308,9 @@
         <h3>فعّل موقعك عشان نعرف فرعك</h3>
         <p>من غير ما نعرف انت فين، مش بنعرف فرعك ولا نقدر نعرض منيو وأسعار الفرع الصح. بنستخدم موقعك مرة واحدة بس لاختيار أقرب فرع، ومش بيتسجل ولا بيتشارك.</p>
         <button class="btn btn-gold" id="gate-btn" type="button">فعّل الموقع</button>
-        <div class="hint">مفيش أي سعر بيظهر قبل التفعيل — وكل مرة تفتح الصفحة بنطلب التفعيل من جديد.</div>
+        <button class="btn btn-ghost" id="gate-pick" type="button" style="margin-top:10px">مش عارف تسجّل موقعك؟ اختار فرعك بنفسك</button>
+        <div id="gate-list" hidden style="margin-top:12px"></div>
+        <div class="hint">مفيش أي سعر بيظهر قبل اختيار الفرع — وكل مرة تفتح الصفحة بنطلب التفعيل من جديد.</div>
       </div>
       <div id="menu-body" hidden>
         <div class="branch-bar" id="branch-bar"></div>
@@ -820,6 +822,28 @@
   function bind(){
     var g = el('gate-btn');
     if(g) g.onclick = function(){ activate(); };
+    var gp = el('gate-pick');
+    if(gp) gp.onclick = function(){
+      var list = el('gate-list');
+      if(!list) return;
+      if(!list.hidden){ list.hidden = true; return; }
+      list.innerHTML = '';
+      (BRANCHES || []).forEach(function(b){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-ghost';
+        btn.style.margin = '6px 0';
+        btn.style.width = '100%';
+        btn.textContent = b.name + (b.city ? ' — ' + b.city : '');
+        btn.onclick = function(){
+          S.branch = b; S.dist = null;
+          renderMenu(); renderPlace();
+          toast('فرعك: ' + b.name);
+        };
+        list.appendChild(btn);
+      });
+      list.hidden = false;
+    };
     renderMenu(); renderPlace();
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
