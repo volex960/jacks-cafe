@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "latest_version": "1.5.2",
- "version_code": 25,
- "versionName": "1.5.2",
- "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.5.2.apk",
- "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.5.2.apk",
+ "latest_version": "1.5.3",
+ "version_code": 26,
+ "versionName": "1.5.3",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.5.3.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.5.3.apk",
  "bytes": 312593,
- "sha256": "e8a11912d2881bca47cfba25d515fd1716e5204ef6580b378cb3ae17923622ab",
- "notes": "طلب العميل (سلة، استلام/دليفري، حالة الطلب، واتساب) + منيو كامل بأسعار تجريبية قابلة للتعديل من لوحة الأدمن + علامة «أسعار تجريبية» تتشال لما الأسعار تبقى رسمية. + خريطة داخلية، حساب العميل، دخول بجوجل."
+ "sha256": "1d63a838d261b57e8a180522208018d32d58b46960743d6945a144f53997dbdb",
+ "notes": "منيو كامل ٥٦ صنف (٢٠ ساخن، ٢٢ ساقع، ١٤ شيشة) + ٦ موظفين في قسم العاملين + تعديل الأسعار من لوحة الأدمن + طلب كامل وواتساب + خريطة وحساب ودخول بجوجل."
 }
