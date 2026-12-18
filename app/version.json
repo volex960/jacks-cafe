@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "latest_version": "1.4.1",
- "version_code": 21,
- "versionName": "1.4.1",
- "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.4.1.apk",
- "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.4.1.apk",
+ "latest_version": "1.4.2",
+ "version_code": 22,
+ "versionName": "1.4.2",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.4.2.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.4.2.apk",
  "bytes": 304401,
- "sha256": "84ad7936b210b2d2f11c687cdcffd6eb82d051319dd37234efdf0d5640435427",
- "notes": "خريطة الطريق بقت جوه التطبيق (OpenStreetMap مجاني، بدون مفتاح): ماركر الفرع، مكانك، المسافة والوقت التقديري، وزرار خرائط جوجل للاتجاهات الصوتية. + حساب العميل والدخول بجوجل."
+ "sha256": "8bf80bb3334210ff7d1cf6e3623d46e741f57e5e4222c106c4c1053cb9d3e61c",
+ "notes": "خريطة الطريق جوه التطبيق (OpenStreetMap مجاني بدون مفتاح): ماركر الفرع، مكانك، المسافة والوقت التقديري، وزرار خرائط جوجل للاتجاهات الصوتية + حساب العميل والدخول بجوجل. تصحيح اتجاه رقم التليفون."
 }
