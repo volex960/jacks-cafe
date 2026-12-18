@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدخول بحساب جوجل — Jackx</title>
+<meta name="theme-color" content="#0e0e10">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0e0e10;--panel:#17171a;--gold:#c9a227;--gold2:#e8c552;--text:#f2f2f4;--muted:#a4a4ad;--line:#2b2b32}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);display:grid;place-items:center;padding:22px;
+    font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+  .card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:24px;
+    padding:30px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .logo{width:74px;height:74px;margin:0 auto 12px;display:block}
+  h1{margin:0 0 6px;font-size:21px;color:var(--gold2)}
+  p{margin:0 0 18px;color:var(--muted);font-size:14px}
+  #gbtn{display:flex;justify-content:center;min-height:44px}
+  .back{display:inline-block;margin-top:16px;background:var(--gold);color:#141414;border-radius:999px;
+    padding:13px 26px;font-size:15px;font-weight:700;text-decoration:none}
+  .hint{margin-top:18px;font-size:12px;color:#6f6f78}
+  .who{margin:6px 0 0;font-size:13px;color:var(--gold2)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="logo.svg" alt="Jackx">
+    <h1>الدخول بحساب جوجل</h1>
+    <p id="msg">اختار حساب جوجل بتاعك، وهنرجّعك للتطبيق لوحدنا.</p>
+    <div id="gbtn"></div>
+    <a class="back" id="back" href="#" hidden>تمام، ارجع للتطبيق</a>
+    <p class="hint">بنستخدم اسمك وإيميلك لعمل حسابك في Jackx بس. مفيش أي حاجة تانية.</p>
+  </div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){
+  var CID = '171181776940-6afh886ssc6kr31nj8sb61l90j04a5e4.apps.googleusercontent.com';
+  var q = location.search || '';
+  var isApp = q.indexOf('app=1') >= 0;
+  var jumpUrl = null;
+
+  function el(id){ return document.getElementById(id); }
+
+  function decodeJwt(t){
+    try{
+      var p = t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+      var s = decodeURIComponent(atob(p).split('').map(function(c){
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      return JSON.parse(s);
+    }catch(e){ return null; }
+  }
+
+  function onCredential(res){
+    var c = decodeJwt(res && res.credential ? res.credential : '');
+    if(!c){ el('msg').textContent = 'جوجل مرجّعش بيانات. جرّب تاني.'; return; }
+    el('msg').textContent = 'تم الدخول: ' + (c.email || '');
+    if(isApp){
+      jumpUrl = 'jackx://google#id_token=' + encodeURIComponent(res.credential);
+      var b = el('back');
+      b.href = jumpUrl;
+      b.hidden = false;
+      el('msg').textContent = 'تم الدخول: ' + (c.email || '') + ' — بترجع للتطبيق…';
+      try{ location.href = jumpUrl; }catch(e){}
+    } else {
+      el('msg').textContent = 'تم الدخول بحساب جوجل: ' + (c.email || '') + ' — ارجع للتطبيق أو اقفل الصفحة.';
+      el('gbtn').innerHTML = '';
+    }
+  }
+
+  function start(){
+    if(!window.google || !google.accounts || !google.accounts.id){ setTimeout(start, 400); return; }
+    google.accounts.id.initialize({
+      client_id: CID,
+      callback: onCredential,
+      ux_mode: 'popup',
+      auto_select: false,
+      cancel_on_tap_outside: true
+    });
+    google.accounts.id.renderButton(el('gbtn'), {
+      theme:'filled_black', size:'large', shape:'pill', text:'continue_with', locale:'ar', width:300
+    });
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+</body>
+</html>
