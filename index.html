@@ -215,6 +215,15 @@
   .menu-note{color:var(--muted); font-size:13px; margin-top:14px}
   .dist-line{color:var(--muted); font-size:13px; padding:10px 2px 0}
 
+  .add-btn{background:var(--gold); color:#141414; border:0; border-radius:999px; padding:6px 16px;
+    font-family:inherit; font-size:13px; font-weight:700; cursor:pointer}
+  .demo-note{background:rgba(201,162,39,.12); border:1px dashed rgba(201,162,39,.55); color:var(--gold2);
+    border-radius:14px; padding:10px 14px; font-size:13px; line-height:1.7; margin:0 0 14px}
+  .cart-bar{display:flex; align-items:center; gap:12px; justify-content:space-between; position:sticky; bottom:12px;
+    margin:16px 0 4px; background:rgba(23,23,26,.97); border:1px solid rgba(201,162,39,.5); border-radius:16px;
+    padding:12px 16px; font-size:15px; font-weight:700; color:var(--gold2); box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .cart-bar[hidden]{display:none}
+  .dish-foot{display:flex; align-items:center; gap:10px; justify-content:space-between}
   /* ===== حساب العميل ===== */
   .acct-btn{background:none;border:1px solid rgba(201,162,39,.45);color:var(--gold2);border-radius:999px;
     padding:9px 18px;font-family:inherit;font-size:14px;cursor:pointer;margin-inline-end:10px;white-space:nowrap}
@@ -415,8 +424,49 @@
         {k:'cold',  n:'مشروبات ساقعة', img:'img/c1.jpg'},
         {k:'shisha',n:'شيشة',          img:'img/sh1.jpg'}
       ],
-      items:[], /* مفيش أسعار منشورة من الكافيه لحد دلوقتي */
-      note:'منيو وأسعار فرع كفر الزيات لسه مش منزّلة رسميًا من الكافيه — قريب.' }
+      items:[
+        {id:'d1', name:'شاي', cat:'hot', price:10},
+        {id:'d2', name:'شاي بالنعناع', cat:'hot', price:12},
+        {id:'d3', name:'شاي لبن', cat:'hot', price:15},
+        {id:'d4', name:'قهوة تركي', cat:'hot', price:15},
+        {id:'d5', name:'قهوة فرنساوي', cat:'hot', price:18},
+        {id:'d6', name:'إسبريسو سينجل', cat:'hot', price:20},
+        {id:'d7', name:'إسبريسو دوبل', cat:'hot', price:25},
+        {id:'d8', name:'كابتشينو', cat:'hot', price:30},
+        {id:'d9', name:'لاتيه', cat:'hot', price:32},
+        {id:'d10', name:'نسكافيه', cat:'hot', price:25},
+        {id:'d11', name:'هوت شوكليت', cat:'hot', price:30},
+        {id:'d12', name:'سحلب', cat:'hot', price:25},
+        {id:'d13', name:'قهوة بالحليب', cat:'hot', price:22},
+        {id:'d14', name:'عصير مانجو', cat:'cold', price:30},
+        {id:'d15', name:'عصير برتقال', cat:'cold', price:25},
+        {id:'d16', name:'عصير ليمون', cat:'cold', price:20},
+        {id:'d17', name:'عصير فراولة', cat:'cold', price:28},
+        {id:'d18', name:'مياه معدنية', cat:'cold', price:7},
+        {id:'d19', name:'بيبسي', cat:'cold', price:12},
+        {id:'d20', name:'كوكاكولا', cat:'cold', price:12},
+        {id:'d21', name:'سبرايت', cat:'cold', price:12},
+        {id:'d22', name:'ريد بُل', cat:'cold', price:35},
+        {id:'d23', name:'آيس كوفي', cat:'cold', price:35},
+        {id:'d24', name:'آيس لاتيه', cat:'cold', price:38},
+        {id:'d25', name:'ميلك شيك شوكولاتة', cat:'cold', price:40},
+        {id:'d26', name:'ميلك شيك فراولة', cat:'cold', price:40},
+        {id:'d27', name:'فرابتشينو', cat:'cold', price:40},
+        {id:'d28', name:'موهيتو', cat:'cold', price:30},
+        {id:'d29', name:'ليمون بالنعناع', cat:'cold', price:25},
+        {id:'d30', name:'شيشة تفاح', cat:'shisha', price:50},
+        {id:'d31', name:'شيشة عنب', cat:'shisha', price:50},
+        {id:'d32', name:'شيشة نعناع', cat:'shisha', price:50},
+        {id:'d33', name:'شيشة تفاحتين', cat:'shisha', price:55},
+        {id:'d34', name:'شيشة ليمون', cat:'shisha', price:50},
+        {id:'d35', name:'شيشة بطيخ', cat:'shisha', price:50},
+        {id:'d36', name:'شيشة بلو بيري', cat:'shisha', price:55},
+        {id:'d37', name:'شيشة فواكه', cat:'shisha', price:55},
+        {id:'d38', name:'شيشة قرفة', cat:'shisha', price:50},
+        {id:'d39', name:'شيشة كرز', cat:'shisha', price:50}
+      ],
+      demo:true, /* أسعار تجريبية لحد ما الكافيه يبعت الرسمية */
+      note:'الأسعار المعروضة تجريبية لحد ما الكافيه يبعت الأسعار الرسمية.' }
   ];
 
   var S = {branch:null, lat:null, lng:null, dist:null};
@@ -474,6 +524,14 @@
     again.onclick = function(){ activate(); };
     bar.appendChild(again);
 
+    if(S.branch.demo && !el('demo-note')){
+      var dnote = document.createElement('div');
+      dnote.id = 'demo-note';
+      dnote.className = 'demo-note';
+      dnote.textContent = '⚠ الأسعار المعروضة تجريبية — مش أسعار الكافيه الرسمية. الأدمن يعدّلها من تطبيق الإدارة، ولما تخلص بنشيل العلامة.';
+      body.insertBefore(dnote, body.firstChild);
+    }
+
     var tabs = el('tabs'), panels = el('panels');
     tabs.innerHTML=''; panels.innerHTML='';
     var first = null;
@@ -503,7 +561,12 @@
           var foot = document.createElement('div'); foot.className='dish-foot';
           var pr = document.createElement('div'); pr.className='price';
           pr.innerHTML = it.price + ' <i>ج.م</i>';
-          foot.appendChild(pr); bd.appendChild(foot);
+          foot.appendChild(pr);
+          var addb = document.createElement('button');
+          addb.type = 'button'; addb.className = 'add-btn'; addb.textContent = 'أضف';
+          (function(item){ addb.onclick = function(){ addItem(item, item.price); }; })(it);
+          foot.appendChild(addb);
+          bd.appendChild(foot);
           a.appendChild(bd);
           p.appendChild(a);
         });
@@ -522,6 +585,149 @@
       panels.appendChild(p);
     });
     el('menu-note').textContent = S.branch.note || '';
+    paintCartBar();
+  }
+
+
+  /* ===== الطلب: سلة ودفع ===== */
+  var CART = [];
+  try{ CART = JSON.parse(localStorage.getItem('jackx_cart') || '[]'); }catch(e){ CART = []; }
+  function saveCart(){ try{ localStorage.setItem('jackx_cart', JSON.stringify(CART)); }catch(e){} }
+  function cartTotal(){ return CART.reduce(function(t, x){ return t + x.price * x.qty; }, 0); }
+  function cartCount(){ return CART.reduce(function(t, x){ return t + x.qty; }, 0); }
+  function money(v){ return (Math.abs(v - Math.round(v)) < 0.001) ? String(Math.round(v)) : v.toFixed(2); }
+  function addItem(it, price){
+    if(!(price >= 0)){ toast('الصنف ده مالوش سعر منشور لسه', true); return; }
+    for(var i = 0; i < CART.length; i++){ if(CART[i].id === it.id){ CART[i].qty++; saveCart(); paintCartBar(); toast('اتضاف: ' + it.name); return; } }
+    CART.push({id: it.id, name: it.name, price: price, qty: 1});
+    saveCart(); paintCartBar(); toast('اتضاف: ' + it.name);
+  }
+  function cartBarEl(){
+    var bar = el('cart-bar');
+    if(bar) return bar;
+    var body = el('menu-body');
+    if(!body) return null;
+    bar = document.createElement('div');
+    bar.id = 'cart-bar'; bar.className = 'cart-bar'; bar.hidden = true;
+    bar.innerHTML = '<span id="cart-txt"></span><button type="button" id="cart-go" class="btn btn-gold">كمّل الطلب</button>';
+    body.appendChild(bar);
+    return bar;
+  }
+  function paintCartBar(){
+    var bar = cartBarEl();
+    if(!bar) return;
+    if(!CART.length){ bar.hidden = true; return; }
+    bar.hidden = false;
+    el('cart-txt').textContent = 'السلة (' + cartCount() + ') · ' + money(cartTotal()) + ' ج.م';
+    var go = el('cart-go');
+    if(go) go.onclick = openCheckout;
+  }
+  function waNumber(){ return (BRANCHES[0] && BRANCHES[0].wa) ? BRANCHES[0].wa : '201023394466'; }
+  function orderText(o){
+    var t = 'طلب جديد من موقع Jackx — #' + o.id + '\n';
+    t += 'الاسم: ' + o.customer + '\nالموبايل: ' + o.phone + '\nالنوع: ' + o.type + '\n';
+    if(o.address) t += 'العنوان: ' + o.address + '\n';
+    if(o.notes) t += 'ملاحظات: ' + o.notes + '\n';
+    t += '— الأصناف —\n';
+    o.items.forEach(function(it){ t += '• ' + it.name + ' ×' + it.qty + ' = ' + money(it.price * it.qty) + ' ج.م\n'; });
+    t += 'الإجمالي: ' + money(o.total) + ' ج.م';
+    return t;
+  }
+  function waLink(o){ return 'https://wa.me/' + waNumber() + '?text=' + encodeURIComponent(orderText(o)); }
+  function orders(){ try{ return JSON.parse(localStorage.getItem('jackx_orders') || '[]'); }catch(e){ return []; } }
+  function saveOrders(a){ try{ localStorage.setItem('jackx_orders', JSON.stringify(a)); }catch(e){} }
+
+  function closeModal(id){ var m = el(id); if(m) m.remove(); }
+  function modalShell(id, title, sub){
+    closeModal(id);
+    var m = document.createElement('div');
+    m.className = 'auth-modal on'; m.id = id;
+    var card = document.createElement('div');
+    card.className = 'auth-card';
+    card.innerHTML = '<button class="x" type="button" aria-label="إغلاق">&times;</button>' +
+      '<h3>' + title + '</h3><p class="sub">' + sub + '</p><div class="body"></div>';
+    card.querySelector('.x').onclick = function(){ closeModal(id); };
+    m.appendChild(card);
+    m.onclick = function(e){ if(e.target === m) closeModal(id); };
+    document.body.appendChild(m);
+    return card.querySelector('.body');
+  }
+
+  function openCheckout(){
+    if(!CART.length){ toast('السلة فاضية', true); return; }
+    var box = modalShell('checkout-modal', 'بيانات الطلب', 'الإجمالي: ' + money(cartTotal()) + ' ج.م · ' + cartCount() + ' صنف');
+    var u = null;
+    try{ u = JSON.parse(localStorage.getItem('jackx_last_customer') || 'null'); }catch(e){}
+    box.innerHTML =
+      '<input id="co-name" type="text" placeholder="اسمك" value="' + (u && u.name ? u.name : '') + '">' +
+      '<input id="co-phone" type="tel" placeholder="رقم الموبايل" value="' + (u && u.phone ? u.phone : '') + '">' +
+      '<div class="auth-tabs"><button type="button" id="co-pick" class="on">استلام من الفرع</button><button type="button" id="co-deliv">دليفري</button></div>' +
+      '<input id="co-addr" type="text" placeholder="العنوان (للدليفري)" hidden>' +
+      '<input id="co-notes" type="text" placeholder="ملاحظات (اختياري)">' +
+      '<div class="err" id="co-err"></div>' +
+      '<button class="go" type="button" id="co-send">ابعت الطلب</button>';
+    var type = 'استلام';
+    var addr = box.querySelector('#co-addr');
+    box.querySelector('#co-pick').onclick = function(){
+      type = 'استلام'; addr.hidden = true;
+      this.className = 'on'; box.querySelector('#co-deliv').className = '';
+    };
+    box.querySelector('#co-deliv').onclick = function(){
+      type = 'دليفري'; addr.hidden = false;
+      this.className = 'on'; box.querySelector('#co-pick').className = '';
+    };
+    box.querySelector('#co-send').onclick = function(){
+      var name = box.querySelector('#co-name').value.trim();
+      var phone = box.querySelector('#co-phone').value.trim();
+      var ad = addr.value.trim();
+      var nt = box.querySelector('#co-notes').value.trim();
+      var er = box.querySelector('#co-err');
+      if(name.length < 2){ er.textContent = 'اكتب اسمك'; return; }
+      if(phone.replace(/[^0-9]/g, '').length < 11){ er.textContent = 'رقم الموبايل لازم ١١ رقم'; return; }
+      if(type === 'دليفري' && ad.length < 5){ er.textContent = 'اكتب العنوان للدليفري'; return; }
+      var o = {
+        id: String(Date.now() % 1000000), ts: Date.now(), items: CART.slice(0), total: cartTotal(),
+        status: 'جديد', type: type, customer: name, phone: phone, address: ad, notes: nt, source: 'site'
+      };
+      var all = orders(); all.push(o); saveOrders(all);
+      try{ localStorage.setItem('jackx_last_customer', JSON.stringify({name: name, phone: phone})); }catch(e){}
+      CART = []; saveCart(); paintCartBar();
+      showOrderDone(o);
+    };
+  }
+
+  function showOrderDone(o){
+    closeModal('checkout-modal');
+    var box = modalShell('done-modal', 'تم إرسال طلبك ✓', 'الطلب وصل للكافيه وحالته: ' + o.status);
+    box.innerHTML =
+      '<div class="acc-row"><span>رقم الطلب</span><b>#' + o.id + '</b></div>' +
+      '<div class="acc-row"><span>النوع</span><b>' + o.type + '</b></div>' +
+      '<div class="acc-row"><span>الإجمالي</span><b>' + money(o.total) + ' ج.م</b></div>' +
+      '<a class="go" style="display:block;text-align:center;margin-top:12px" href="' + waLink(o) + '" target="_blank" rel="noopener">ابعت الطلب على واتساب الكافيه</a>' +
+      '<button class="out" type="button" id="done-mine">طلباتي</button>';
+    box.querySelector('#done-mine').onclick = showMyOrders;
+  }
+
+  function showMyOrders(){
+    var all = orders();
+    var last = null;
+    try{ last = JSON.parse(localStorage.getItem('jackx_last_customer') || 'null'); }catch(e){}
+    var mine = last ? all.filter(function(o){ return (o.phone || '').replace(/[^0-9]/g, '') === (last.phone || '').replace(/[^0-9]/g, ''); }) : [];
+    var box = modalShell('mine-modal', 'طلباتي', mine.length ? ('عندك ' + mine.length + ' طلب') : 'لسه مفيش طلبات');
+    if(!mine.length){
+      box.innerHTML = '<p class="sub">اطلب من المنيو وأول ما تبعت الطلب هيظهر هنا بحالته.</p>';
+      return;
+    }
+    mine.reverse().forEach(function(o){
+      var row = document.createElement('div');
+      row.className = 'acc-row';
+      row.style.cssText = 'flex-direction:column;align-items:flex-start;gap:2px';
+      var items = o.items.map(function(it){ return it.name + ' ×' + it.qty; }).join(' · ');
+      row.innerHTML = '<b>#' + o.id + ' · ' + o.status + '</b><span>' + o.type + ' · ' + money(o.total) + ' ج.م</span>' +
+        '<span style="font-size:12px">' + items + '</span>' +
+        '<a href="' + waLink(o) + '" target="_blank" rel="noopener" style="color:#e8c552;font-size:12px">ابعت على واتساب</a>';
+      box.appendChild(row);
+    });
   }
 
   function renderPlace(){
