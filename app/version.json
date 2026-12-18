@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "latest_version": "1.5.0",
- "version_code": 23,
- "versionName": "1.5.0",
- "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.5.0.apk",
- "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.5.0.apk",
+ "latest_version": "1.5.2",
+ "version_code": 25,
+ "versionName": "1.5.2",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.5.2.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.5.2.apk",
  "bytes": 312593,
- "sha256": "3369d1072b68b703a828d9cb48faee6977aadbcb6db624293bfc3562cb885f42",
- "notes": "طلب العميل: سلة من المنيو، استلام أو دليفري، بيانات ودفع، شاشة حالة الطلب، وطلبك بيوصل للوحة الإدارة + رسالة واتساب جاهزة. + خريطة داخلية، حساب العميل، ودخول بجوجل."
+ "sha256": "e8a11912d2881bca47cfba25d515fd1716e5204ef6580b378cb3ae17923622ab",
+ "notes": "طلب العميل (سلة، استلام/دليفري، حالة الطلب، واتساب) + منيو كامل بأسعار تجريبية قابلة للتعديل من لوحة الأدمن + علامة «أسعار تجريبية» تتشال لما الأسعار تبقى رسمية. + خريطة داخلية، حساب العميل، دخول بجوجل."
 }
