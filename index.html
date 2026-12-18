@@ -700,7 +700,8 @@
 
   function showOrderDone(o){
     closeModal('checkout-modal');
-    var box = modalShell('done-modal', 'تم إرسال طلبك ✓', 'الطلب وصل للكافيه وحالته: ' + o.status);
+    var box = modalShell('done-modal', 'طلبك اتسجل ✓', 'الطلب محفوظ في جهازك — دوس الزرار اللي تحت عشان يتبعت على واتساب الكافيه ويستلمه (' + o.status + ')');
+    try{ window.open(waLink(o), '_blank'); }catch(e){}
     box.innerHTML =
       '<div class="acc-row"><span>رقم الطلب</span><b>#' + o.id + '</b></div>' +
       '<div class="acc-row"><span>النوع</span><b>' + o.type + '</b></div>' +
