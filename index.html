@@ -213,6 +213,35 @@
   .loc-toast.bad{background:#2a1414; color:#f0b3b3; border-color:rgba(240,179,179,.45)}
   .menu-note{color:var(--muted); font-size:13px; margin-top:14px}
   .dist-line{color:var(--muted); font-size:13px; padding:10px 2px 0}
+
+  /* ===== حساب العميل ===== */
+  .acct-btn{background:none;border:1px solid rgba(201,162,39,.45);color:var(--gold2);border-radius:999px;
+    padding:9px 18px;font-family:inherit;font-size:14px;cursor:pointer;margin-inline-end:10px;white-space:nowrap}
+  .acct-btn:hover{background:rgba(201,162,39,.12)}
+  .auth-modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(6,6,8,.74);padding:18px}
+  .auth-modal.on{display:grid}
+  .auth-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:22px;
+    padding:24px 22px;box-shadow:0 24px 70px rgba(0,0,0,.6);max-height:92vh;overflow:auto}
+  .auth-card h3{margin:0 0 4px;font-size:20px;color:var(--gold2)}
+  .auth-card p.sub{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.7}
+  .auth-tabs{display:flex;gap:8px;margin:0 0 14px}
+  .auth-tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:12px;
+    padding:9px;font-family:inherit;font-size:14px;cursor:pointer}
+  .auth-tabs button.on{background:rgba(201,162,39,.16);border-color:rgba(201,162,39,.55);color:var(--gold2);font-weight:700}
+  .auth-card input{width:100%;margin-bottom:10px;background:#101014;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;color:var(--text);font-family:inherit;font-size:14px}
+  .auth-card .go{width:100%;background:var(--gold);color:#141414;border:0;border-radius:12px;padding:13px;
+    font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .auth-card .err{color:#f0b3b3;font-size:13px;min-height:18px;margin:6px 0}
+  .auth-card .sep{display:flex;align-items:center;gap:10px;color:#6f6f78;font-size:12px;margin:14px 0}
+  .auth-card .sep:before,.auth-card .sep:after{content:"";flex:1;height:1px;background:var(--line)}
+  #gbtn-wrap{display:flex;justify-content:center}
+  .auth-card .x{position:relative;float:left;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+  .acc-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .acc-row:last-child{border-bottom:0}
+  .acc-row b{color:var(--gold2)}
+  .auth-card .out{width:100%;margin-top:12px;background:none;border:1px solid var(--line);color:var(--muted);
+    border-radius:12px;padding:11px;font-family:inherit;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -228,6 +257,7 @@
       <a href="#place">مكاننا</a>
       <a href="#app">التطبيق</a>
     </nav>
+    <button class="acct-btn" id="acctBtn" type="button">دخول</button>
     <a class="top-cta" href="https://wa.me/201023394466" target="_blank" rel="noopener">احجز واتساب</a>
   </div>
 </header>
@@ -569,6 +599,191 @@
     renderMenu(); renderPlace();
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+
+<!-- ===== حساب العميل ===== -->
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <button class="x" id="authClose" type="button" aria-label="إغلاق">&times;</button>
+    <h3 id="authTitle">حسابك في Jackx</h3>
+    <p class="sub" id="authSub">اعمل حساب أو ادخل، وتقدر تحجز طرابيزة وتتابع طلباتك.</p>
+
+    <div id="authForm">
+      <div class="auth-tabs">
+        <button type="button" id="tabIn" class="on">دخول</button>
+        <button type="button" id="tabUp">حساب جديد</button>
+      </div>
+      <div id="upFields" hidden>
+        <input id="auName" type="text" placeholder="اسمك" autocomplete="name">
+      </div>
+      <input id="auId" type="text" placeholder="رقم الموبايل أو الإيميل" autocomplete="username">
+      <input id="auPass" type="password" placeholder="الباسورد" autocomplete="current-password">
+      <div class="err" id="authErr"></div>
+      <button class="go" id="authGo" type="button">دخول</button>
+      <div class="sep">أو</div>
+      <div id="gbtn-wrap"><div id="gbtn"></div></div>
+    </div>
+
+    <div id="authAcc" hidden>
+      <div class="acc-row"><span>الاسم</span><b id="acName"></b></div>
+      <div class="acc-row" id="acPhoneRow"><span>الموبايل</span><b id="acPhone"></b></div>
+      <div class="acc-row" id="acMailRow"><span>الإيميل</span><b id="acMail"></b></div>
+      <button class="out" id="acOut" type="button">خروج من الحساب</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== حساب العميل على الموقع (محفوظ في المتصفح — مفيش سيرفر لسه) ===== */
+(function(){
+  var KEY='jackx_customers', SESS='jackx_session';
+  var CID='171181776940-6afh886ssc6kr31nj8sb61l90j04a5e4.apps.googleusercontent.com';
+  var loginMode=true, gReady=false;
+
+  function el(id){ return document.getElementById(id); }
+  function all(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+  function norm(s){ return (s||'').trim().toLowerCase().replace(/[\s\-]/g,''); }
+  function find(login){
+    var l=norm(login); if(!l) return null;
+    var a=all();
+    for(var i=0;i<a.length;i++){ if(norm(a[i].phone)===l || norm(a[i].email)===l) return a[i]; }
+    return null;
+  }
+  function current(){ var id=localStorage.getItem(SESS); if(!id) return null; var a=all(); for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return null; }
+  function hex(buf){ return Array.from(new Uint8Array(buf)).map(function(x){return ('0'+x.toString(16)).slice(-2);}).join(''); }
+  function rand(){ var b=new Uint8Array(12); crypto.getRandomValues(b); return hex(b.buffer); }
+  function hash(salt,pass){
+    var enc=new TextEncoder().encode(salt+':'+pass);
+    return crypto.subtle.digest('SHA-256',enc).then(hex);
+  }
+  function err(m){ el('authErr').textContent=m||''; }
+  function validPhone(p){ var d=(p||'').replace(/[^0-9]/g,''); return d.length>=10 && d.length<=15; }
+
+  function paint(){
+    var u=current();
+    el('acctBtn').textContent = u ? u.name : 'دخول';
+    el('authForm').hidden = !!u;
+    el('authAcc').hidden = !u;
+    el('authTitle').textContent = u ? ('أهلاً ' + u.name) : 'حسابك في Jackx';
+    el('authSub').textContent = u ? (u.via==='google' ? 'مسجل بحساب جوجل' : 'مسجل بالرقم والباسورد') : 'اعمل حساب أو ادخل، وتقدر تحجز طرابيزة وتتابع طلباتك.';
+    if(u){
+      el('acName').textContent=u.name||'';
+      el('acPhone').textContent=u.phone||'';
+      el('acMail').textContent=u.email||'';
+      el('acPhoneRow').hidden=!u.phone;
+      el('acMailRow').hidden=!u.email;
+    }
+  }
+
+  function setMode(inMode){
+    loginMode=inMode;
+    el('tabIn').className = inMode?'on':'';
+    el('tabUp').className = inMode?'':'on';
+    el('upFields').hidden = inMode;
+    el('auId').placeholder = inMode ? 'رقم الموبايل أو الإيميل' : 'رقم الموبايل';
+    el('authGo').textContent = inMode ? 'دخول' : 'اعمل الحساب';
+    el('auPass').setAttribute('autocomplete', inMode?'current-password':'new-password');
+    err('');
+  }
+
+  function open(){
+    el('authModal').classList.add('on');
+    paint(); setMode(loginMode);
+    if(!gReady) setTimeout(initGoogle, 300);
+  }
+  function close(){ el('authModal').classList.remove('on'); }
+
+  function doLogin(){
+    var id=el('auId').value, pass=el('auPass').value;
+    var u=find(id);
+    if(!u){ err('مفيش حساب بالرقم أو الإيميل ده'); return; }
+    if(u.via==='google'){ err('الحساب ده بيدخل بجوجل — دوس زرار جوجل تحت'); return; }
+    hash(u.salt, pass).then(function(h){
+      if(h!==u.hash){ err('الباسورد غلط'); return; }
+      localStorage.setItem(SESS,u.id); err(''); paint();
+      el('authSub').textContent='تم الدخول — أهلاً ' + u.name;
+    });
+  }
+
+  function doSignup(){
+    var name=el('auName').value.trim(), phone=el('auId').value.trim(), pass=el('auPass').value;
+    if(name.length<2){ err('اكتب اسمك'); return; }
+    if(!validPhone(phone)){ err('رقم الموبايل لازم ١١ رقم'); return; }
+    if(pass.length<6){ err('الباسورد ٦ حروف أو أرقام على الأقل'); return; }
+    if(find(phone)){ err('الرقم ده معمول عليه حساب قبل كده — ادخل بيه'); return; }
+    var salt=rand();
+    hash(salt,pass).then(function(h){
+      var a=all();
+      var u={id:'c'+Date.now(), name:name, phone:phone, email:'', salt:salt, hash:h, via:'phone', created:Date.now()};
+      a.push(u); save(a); localStorage.setItem(SESS,u.id);
+      err(''); paint();
+      el('authSub').textContent='تم إنشاء الحساب — أهلاً ' + name;
+    });
+  }
+
+  function googleUser(email,name,sub){
+    email=norm(email);
+    if(!email){ err('جوجل مرجّعش إيميل'); return; }
+    var u=find(email), a=all();
+    if(!u){
+      u={id:'c'+Date.now(), name:(name||email.split('@')[0]), phone:'', email:email, via:'google', gsub:sub||'', created:Date.now()};
+      a.push(u); save(a);
+    } else {
+      u.via='google'; if(!u.email) u.email=email; save(a);
+    }
+    localStorage.setItem(SESS,u.id);
+    err(''); paint();
+    el('authSub').textContent='تم الدخول بجوجل — أهلاً ' + u.name;
+  }
+
+  function decodeJwt(t){
+    try{
+      var p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+      var s=decodeURIComponent(atob(p).split('').map(function(c){
+        return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      return JSON.parse(s);
+    }catch(e){ return null; }
+  }
+
+  function initGoogle(){
+    if(gReady) return;
+    if(!window.google || !google.accounts || !google.accounts.id){ setTimeout(initGoogle, 500); return; }
+    try{
+      google.accounts.id.initialize({
+        client_id: CID,
+        callback: function(r){
+          var c=decodeJwt(r.credential||'');
+          if(!c){ err('جوجل مرجّعش بيانات — جرّب تاني'); return; }
+          googleUser(c.email, c.name, c.sub);
+        },
+        ux_mode:'popup', auto_select:false, cancel_on_tap_outside:true
+      });
+      google.accounts.id.renderButton(el('gbtn'), {theme:'filled_black', size:'large', shape:'pill', text:'continue_with', locale:'ar', width:300});
+      gReady=true;
+    }catch(e){ setTimeout(initGoogle, 800); }
+  }
+
+  function bind(){
+    el('acctBtn').onclick=open;
+    el('authClose').onclick=close;
+    el('authModal').onclick=function(e){ if(e.target===el('authModal')) close(); };
+    el('tabIn').onclick=function(){ setMode(true); };
+    el('tabUp').onclick=function(){ setMode(false); };
+    el('authGo').onclick=function(){ if(loginMode) doLogin(); else doSignup(); };
+    el('acOut').onclick=function(){
+      localStorage.removeItem(SESS); paint(); setMode(true);
+      el('authSub').textContent='خرجت من حسابك.';
+    };
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+    paint();
+    if(el('authModal').classList.contains('on')) initGoogle();
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();
 </script>
