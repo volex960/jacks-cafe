@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "latest_version": "1.3.2",
- "version_code": 19,
- "versionName": "1.3.2",
- "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.3.2.apk",
- "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.3.2.apk",
- "bytes": 251088,
- "sha256": "6ba94a48e9fa81009f9931c858cec75e097d57f6cc3076e80295fa14da640a38",
- "notes": "أول مرة: إنشاء حساب الأدمن من شاشة الدخول نفسها (اسم + PIN)، وبعدها الأدمن يضيف الكاشير والستاف. زرار جوجل اتشال مؤقتًا."
+ "latest_version": "1.4.0",
+ "version_code": 20,
+ "versionName": "1.4.0",
+ "apk_url": "https://volex960.github.io/jacks-cafe/app/jackx-1.4.0.apk",
+ "url": "https://volex960.github.io/jacks-cafe/app/jackx-1.4.0.apk",
+ "bytes": 255184,
+ "sha256": "c1294dc653536e79bd770439a930c18f8bea93b4d477fbbe6843b300142f155a",
+ "notes": "حساب العميل: تسجيل ودخول بالرقم والباسورد + الدخول بحساب جوجل. شاشة «العملاء» في لوحة الإدارة. دخول الموظفين بالـPIN زي ما هو."
 }
