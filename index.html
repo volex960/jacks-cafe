@@ -173,6 +173,9 @@
   /* ==== phone layout ==== */
   html{scroll-padding-top:88px}
   [hidden]{display:none !important}
+  .num{direction:ltr; unicode-bidi:isolate; display:inline-block; white-space:nowrap; font-variant-numeric:tabular-nums}
+  a.num{color:inherit; text-decoration:none}
+  a.num:hover{color:var(--gold2)}
   /* ==== admin ==== */
   .adm-modal{position:fixed; inset:0; background:rgba(6,6,8,.86); backdrop-filter:blur(6px); z-index:120; display:none; align-items:flex-start; justify-content:center; padding:34px 16px; overflow:auto}
   .adm-modal.on{display:flex}
@@ -339,7 +342,7 @@
         <div class="facts">
           <div><b>٢٤ ساعة</b> مفتوح طول اليوم</div>
           <div><b>3.8★</b> تقييم جوجل (4 مراجعات)</div>
-          <div><b>0102 339 4466</b> للحجز والطلب</div>
+          <div><a class="num" href="tel:+201023394466"><b>0102 339 4466</b></a> للحجز والطلب</div>
         </div>
       </div>
       <div class="hero-art"><img src="logo.svg" alt="لوجو Jackx" width="360" height="360"></div>
@@ -433,11 +436,11 @@
       <div class="contact">
         <a class="ccard" href="https://wa.me/201023394466" target="_blank" rel="noopener">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
-          <b>واتساب</b><span>0102 339 4466</span>
+          <b>واتساب</b><span class="num">0102 339 4466</span>
         </a>
         <a class="ccard" href="tel:+201023394466">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg>
-          <b>اتصال</b><span>0102 339 4466</span>
+          <b>اتصال</b><span class="num">0102 339 4466</span>
         </a>
         <a class="ccard" href="#place">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -451,7 +454,7 @@
 <footer>
   <div class="wrap">
     <div class="fname lat">JACKX</div>
-    <div>شارع أبو عوف، مدينة كفر الزيات، الغربية 6615361 · 0102 339 4466</div>
+    <div>شارع أبو عوف، مدينة كفر الزيات، الغربية <span class="num">6615361</span> · <a class="num" href="tel:+201023394466">0102 339 4466</a></div>
     <div>مفتوح ٢٤ ساعة طول اليوم</div>
     <div class="sig">تصميم وتطوير <b>VIZORA Creative Media</b> — الإصدار 1.2<br>كل الحقوق محفوظة © 2026</div>
     <button class="adm-link" id="admOpen" type="button">دخول الإدارة</button>
@@ -830,7 +833,7 @@
     var rows = [
       ['العنوان', b.address],
       ['المواعيد', b.hours],
-      ['التليفون', '<a href="tel:'+b.tel+'" dir="ltr" style="display:inline-block">'+b.phone+'</a>'],
+      ['التليفون', '<a class="num" href="tel:'+b.tel+'">'+b.phone+'</a>'],
       ['الحجز', 'حجز طرابيزة من التطبيق أو على واتساب']
     ];
     rows.forEach(function(r){
