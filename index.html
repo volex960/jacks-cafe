@@ -160,7 +160,8 @@
   .info-row b{display:block; font-size:14px; margin-bottom:2px}
   .info-row span{color:var(--muted); font-size:14px}
   .map{border:1px solid var(--line); border-radius:var(--r); overflow:hidden; min-height:330px; background:var(--panel)}
-  .map iframe{width:100%; height:100%; min-height:330px; border:0; filter:grayscale(.25) contrast(1.05)}
+  .map iframe{width:100%; height:100%; min-height:360px; border:0; border-radius:16px}
+  .map{display:flex; flex-direction:column}
 
   /* app */
   .app-band{
@@ -243,7 +244,6 @@
   .auth-card .out{width:100%;margin-top:12px;background:none;border:1px solid var(--line);color:var(--muted);
     border-radius:12px;padding:11px;font-family:inherit;font-size:14px;cursor:pointer}
 </style>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -375,7 +375,7 @@
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg>
           <b>اتصال</b><span>0102 339 4466</span>
         </a>
-        <a class="ccard" href="https://maps.google.com/?q=30.8254424,30.819051" target="_blank" rel="noopener">
+        <a class="ccard" href="#place">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8c552" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
           <b>الموقع</b><span>افتح الخريطة</span>
         </a>
@@ -561,10 +561,19 @@
 
     var iframe = document.createElement('iframe');
     iframe.loading='lazy';
-    iframe.title='طريقك لفرع Jackx';
-    iframe.referrerPolicy='no-referrer-when-downgrade';
-    iframe.src = 'https://maps.google.com/maps?saddr='+S.lat+','+S.lng+'&daddr='+b.lat+','+b.lng+'&output=embed';
+    iframe.title='خريطة فرع Jackx';
+    iframe.style.minHeight='360px';
+    iframe.src = 'map.html?embed=1&blat='+b.lat+'&blng='+b.lng+'&bname='+encodeURIComponent(b.name)
+      + (S.lat!=null ? ('&ulat='+S.lat+'&ulng='+S.lng) : '');
     slot.appendChild(iframe);
+    var gd = document.createElement('a');
+    gd.className='btn btn-ghost';
+    gd.style.marginTop='10px';
+    gd.target='_blank';
+    gd.rel='noopener';
+    gd.href='https://www.google.com/maps/dir/?api=1&destination='+b.lat+','+b.lng;
+    gd.textContent='افتح في خرائط جوجل (اتجاهات صوتية)';
+    slot.appendChild(gd);
   }
 
   /* ===== تفعيل الموقع: كل مسار بينتهي برد واضح ===== */
