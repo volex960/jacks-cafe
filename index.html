@@ -1028,7 +1028,7 @@
     var cl = el('admClose'); if(cl) cl.onclick = function(){ el('admModal').classList.remove('on'); };
     var go = el('admGo');
     if(go) go.onclick = function(){
-      if((el('admPin').value || '').trim() === '1234'){
+      if((el('admPin').value || '').trim() === '1472'){
         el('admGate').hidden = true; el('admPanel').hidden = false; admRender();
       } else { el('admErr').textContent = 'PIN غلط'; }
     };
@@ -1247,11 +1247,11 @@
     <p class="sub" id="admSub">كل حاجة في الموقع من مكان واحد: الأسعار، الأصناف، العاملين، والطلبات.</p>
     <div id="admGate">
       <div class="adm-pin">
-        <input id="admPin" type="password" inputmode="numeric" placeholder="PIN" maxlength="8">
+        <input id="admPin" type="text" inputmode="numeric" placeholder="PIN" maxlength="8" autocomplete="off">
         <button id="admGo" type="button">دخول</button>
       </div>
       <div class="adm-err" id="admErr"></div>
-      <div class="adm-note">PIN تجريبي للعرض: 1234 — بيتغير من إعدادات الإدارة.</div>
+      <div class="adm-note">الدخول بكود الإدارة (PIN) — بيتغير من إعدادات الإدارة.</div>
     </div>
     <div id="admPanel" hidden>
       <div class="adm-tabs" id="admTabs">
