@@ -526,24 +526,28 @@
   function renderPlace(){
     var info = el('place-info'), slot = el('map-slot');
     info.innerHTML=''; slot.innerHTML='';
-    if(!S.branch){
+    var active = !!S.branch;
+    var b = S.branch || (BRANCHES && BRANCHES.length ? BRANCHES[0] : null);
+    if(!b){
+      var box0 = document.createElement('div');
+      box0.style.padding = '22px 18px';
+      box0.innerHTML = '<b style="display:block;margin-bottom:6px">مفيش فروع متاحة دلوقتي</b>' +
+        '<span style="color:#a4a4ad;font-size:14px">كلّمنا على واتساب ونقولك أقرب فرع.</span>';
+      info.appendChild(box0);
+      return;
+    }
+    if(!active){
       var box = document.createElement('div');
-      box.style.padding = '22px 18px';
-      box.innerHTML = '<b style="display:block;margin-bottom:6px">فعّل موقعك عشان نعرف فرعك</b>' +
-        '<span style="color:#a4a4ad;font-size:14px">الخريطة والمسافة بتظهر بعد تفعيل الموقع بس — بنستخدم موقعك مرة واحدة عشان نختار أقرب فرع.</span>';
+      box.style.padding = '0 0 12px';
+      box.innerHTML = '<b style="display:block;margin-bottom:6px">مكان الفرع على الخريطة</b>' +
+        '<span style="color:#a4a4ad;font-size:14px">الخريطة تحت بتوضّح مكان الفرع. فعّل موقعك عشان نحسب المسافة والوقت، والمنيو والأسعار بتفتح.</span>';
       var b2 = document.createElement('button');
       b2.className='btn btn-gold'; b2.type='button'; b2.textContent='فعّل الموقع';
       b2.style.marginTop='14px';
       b2.onclick = function(){ activate(); };
       box.appendChild(b2);
       info.appendChild(box);
-      var invite = document.createElement('div');
-      invite.style.cssText='padding:26px;text-align:center;color:#a4a4ad;font-size:14px';
-      invite.textContent='الخريطة بتفتح بعد تفعيل الموقع.';
-      slot.appendChild(invite);
-      return;
     }
-    var b = S.branch;
     var rows = [
       ['العنوان', b.address],
       ['المواعيد', b.hours],
@@ -555,10 +559,12 @@
       row.innerHTML = '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';
       info.appendChild(row);
     });
-    var dline = document.createElement('div');
-    dline.className='dist-line';
-    dline.textContent = S.dist!=null ? ('إنت على بعد ' + fmtDist(S.dist) + ' من ' + b.name + ' — الفرع ' + bearingAr(S.lat,S.lng,b.lat,b.lng) + ' منك') : '';
-    info.appendChild(dline);
+    if(active){
+      var dline = document.createElement('div');
+      dline.className='dist-line';
+      dline.textContent = S.dist!=null ? ('إنت على بعد ' + fmtDist(S.dist) + ' من ' + b.name + ' — الفرع ' + bearingAr(S.lat,S.lng,b.lat,b.lng) + ' منك') : '';
+      info.appendChild(dline);
+    }
 
     var iframe = document.createElement('iframe');
     iframe.loading='lazy';
