@@ -245,6 +245,7 @@
   .auth-card .out{width:100%;margin-top:12px;background:none;border:1px solid var(--line);color:var(--muted);
     border-radius:12px;padding:11px;font-family:inherit;font-size:14px;cursor:pointer}
 </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -766,9 +767,16 @@
     }catch(e){ return null; }
   }
 
+  var gTries = 0;
   function initGoogle(){
     if(gReady) return;
-    if(!window.google || !google.accounts || !google.accounts.id){ setTimeout(initGoogle, 500); return; }
+    if(!window.google || !google.accounts || !google.accounts.id){
+      gTries++;
+      if(gTries === 14 && !el('gbtn').children.length){
+        el('gbtn').innerHTML = '<div style="font-size:13px;color:#a4a4ad;text-align:center;line-height:1.6">الدخول بجوجل مش متاح دلوقتي (الإنترنت بطيء أو الصفحة محجوبة).<br>استخدم الرقم والباسورد فوق.</div>';
+      }
+      setTimeout(initGoogle, 500); return;
+    }
     try{
       google.accounts.id.initialize({
         client_id: CID,
