@@ -158,7 +158,7 @@
   .info-ic{width:38px; height:38px; flex:0 0 38px; border-radius:11px; display:grid; place-items:center;
     background:rgba(201,162,39,.10); border:1px solid rgba(201,162,39,.22)}
   .info-row b{display:block; font-size:14px; margin-bottom:2px}
-  .info-row span{color:var(--muted); font-size:14px}
+  .info-row span{color:var(--muted); font-size:14px; unicode-bidi:plaintext}
   .map{border:1px solid var(--line); border-radius:var(--r); overflow:hidden; min-height:330px; background:var(--panel)}
   .map iframe{width:100%; height:100%; min-height:360px; border:0; border-radius:16px}
   .map{display:flex; flex-direction:column}
@@ -551,7 +551,7 @@
     var rows = [
       ['العنوان', b.address],
       ['المواعيد', b.hours],
-      ['التليفون', '<a href="tel:'+b.tel+'">'+b.phone+'</a>'],
+      ['التليفون', '<a href="tel:'+b.tel+'" dir="ltr" style="display:inline-block">'+b.phone+'</a>'],
       ['الحجز', 'حجز طرابيزة من التطبيق أو على واتساب']
     ];
     rows.forEach(function(r){
